@@ -110,51 +110,51 @@ const AllUsersPage = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 gap-3">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 dark:bg-transparent gap-3">
         <motion.div 
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
           className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full"
         />
-        <p className="text-sm font-medium text-gray-500">Loading user data...</p>
+        <p className="text-sm font-medium text-gray-500 dark:text-slate-400">Loading user data...</p>
       </div>
     );
   }
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="p-6 bg-gray-50 dark:bg-transparent min-h-screen">
       <motion.div 
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-6xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden p-6"
+        className="max-w-6xl mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden p-6"
       >
         {/* Header & Filter System */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-gray-100 gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-gray-100 dark:border-slate-800 gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
               <span>👤</span> All Users
             </h1>
-            <p className="text-sm text-gray-500 mt-1">Manage platform roles, access levels, and restrictions.</p>
+            <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">Manage platform roles, access levels, and restrictions.</p>
           </div>
 
-          <div className="flex items-center gap-3 bg-gray-50 px-4 py-2 rounded-xl border border-gray-200">
-            <label className="text-xs font-semibold uppercase tracking-wider text-gray-500">Filter:</label>
+          <div className="flex items-center gap-3 bg-gray-50 dark:bg-slate-800 px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700">
+            <label className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">Filter:</label>
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-transparent text-gray-900 text-sm font-medium outline-none cursor-pointer focus:text-blue-600 transition-colors"
+              className="bg-transparent text-gray-900 dark:text-slate-100 text-sm font-medium outline-none cursor-pointer focus:text-blue-600 dark:focus:text-rose-400 transition-colors"
             >
-              <option value="all">All Statuses</option>
-              <option value="active">Active Only</option>
-              <option value="blocked">Blocked Only</option>
+              <option value="all" className="dark:bg-slate-900">All Statuses</option>
+              <option value="active" className="dark:bg-slate-900">Active Only</option>
+              <option value="blocked" className="dark:bg-slate-900">Blocked Only</option>
             </select>
           </div>
         </div>
 
         {/* Responsive Table */}
         <div className="overflow-x-auto mt-6">
-          <table className="w-full text-sm text-left text-gray-500 border-collapse">
-            <thead className="text-xs text-gray-400 uppercase bg-gray-50/70 border-b border-gray-100">
+          <table className="w-full text-sm text-left text-gray-500 dark:text-slate-400 border-collapse">
+            <thead className="text-xs text-gray-400 uppercase bg-gray-50/70 dark:bg-slate-800/80 border-b border-gray-100 dark:border-slate-800">
               <tr>
                 <th className="px-6 py-4 font-semibold tracking-wider">User</th>
                 <th className="px-6 py-4 font-semibold tracking-wider">Email</th>
@@ -174,9 +174,9 @@ const AllUsersPage = () => {
                   <motion.tr 
                     variants={rowVariants}
                     key="empty-state"
-                    className="bg-white"
+                    className="bg-white dark:bg-slate-900"
                   >
-                    <td colSpan="5" className="text-center py-12 text-gray-400 font-medium">
+                    <td colSpan="5" className="text-center py-12 text-gray-400 dark:text-slate-500 font-medium">
                       No matching users found.
                     </td>
                   </motion.tr>
@@ -186,11 +186,11 @@ const AllUsersPage = () => {
                       variants={rowVariants}
                       key={user._id} 
                       layoutId={user._id}
-                      className="bg-white border-b border-gray-50 hover:bg-gray-50/80 transition-colors"
+                      className="bg-white dark:bg-slate-900 border-b border-gray-50 dark:border-slate-800 hover:bg-gray-50/80 dark:hover:bg-slate-800/60 transition-colors"
                     >
                       {/* User Avatar & Name */}
-                      <td className="px-6 py-4 font-medium text-gray-900 flex items-center gap-3">
-                        <div className="relative w-9 h-9 rounded-full overflow-hidden border border-gray-100 bg-gray-50 shadow-inner">
+                      <td className="px-6 py-4 font-medium text-gray-900 dark:text-slate-100 flex items-center gap-3">
+                        <div className="relative w-9 h-9 rounded-full overflow-hidden border border-gray-100 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 shadow-inner">
                           <Image
                             src={user?.image || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'}
                             alt={user.name}
@@ -199,18 +199,18 @@ const AllUsersPage = () => {
                             className="object-cover"
                           />
                         </div>
-                        <span className="font-semibold text-gray-800">{user.name}</span>
+                        <span className="font-semibold text-gray-800 dark:text-slate-100">{user.name}</span>
                       </td>
 
                       {/* User Email */}
-                      <td className="px-6 py-4 text-gray-600">{user?.email}</td>
+                      <td className="px-6 py-4 text-gray-600 dark:text-slate-300">{user?.email}</td>
 
                       {/* Dynamic Role Badge */}
                       <td className="px-6 py-4">
                         <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider
-                          ${user.role?.toLowerCase() === 'admin' ? 'bg-rose-50 text-rose-700 border border-rose-100' : ''}
-                          ${user.role?.toLowerCase() === 'volunteer' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' : ''}
-                          ${user.role?.toLowerCase() === 'donor' ? 'bg-sky-50 text-sky-700 border border-sky-100' : ''}
+                          ${user.role?.toLowerCase() === 'admin' ? 'bg-rose-50 text-rose-700 border border-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30' : ''}
+                          ${user.role?.toLowerCase() === 'volunteer' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' : ''}
+                          ${user.role?.toLowerCase() === 'donor' ? 'bg-sky-50 text-sky-700 border border-sky-100 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30' : ''}
                         `}>
                           {user.role || 'Donor'}
                         </span>
@@ -219,9 +219,9 @@ const AllUsersPage = () => {
                       {/* Block/Active Status Badge */}
                       <td className="px-6 py-4">
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium
-                          ${!user.isBlocked ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'}
+                          ${!user.isBlocked ? 'bg-green-50 text-green-700 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-slate-400'}
                         `}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${!user.isBlocked ? 'bg-green-500' : 'bg-gray-400'}`} />
+                          <span className={`w-1.5 h-1.5 rounded-full ${!user.isBlocked ? 'bg-green-500' : 'bg-gray-400 dark:bg-slate-500'}`} />
                           {user.isBlocked ? 'Blocked' : 'Active'}
                         </span>
                       </td>
@@ -232,7 +232,7 @@ const AllUsersPage = () => {
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                           onClick={() => setActiveDropdownId(activeDropdownId === user._id ? null : user._id)}
-                          className="text-gray-400 hover:text-gray-600 text-xl font-bold px-2 py-1 rounded-lg hover:bg-gray-100 transition-colors"
+                          className="text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 text-xl font-bold px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                         >
                           ⋮
                         </motion.button>
@@ -248,12 +248,12 @@ const AllUsersPage = () => {
                                 initial="hidden"
                                 animate="visible"
                                 exit="hidden"
-                                className="absolute right-6 top-12 w-48 bg-white border border-gray-200 rounded-xl shadow-xl z-20 py-1.5 text-left overflow-hidden"
+                                className="absolute right-6 top-12 w-48 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-xl z-20 py-1.5 text-left overflow-hidden"
                               >
                                 {user.isBlocked ? (
                                   <button
                                     onClick={() => toggleUserStatus(user._id, user.isBlocked)}
-                                    className="w-full px-4 py-2.5 text-sm text-left hover:bg-gray-50 font-medium text-emerald-600 transition-colors"
+                                    className="w-full px-4 py-2.5 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-700 font-medium text-emerald-600 dark:text-emerald-400 transition-colors cursor-pointer"
                                   >
                                     ✅ Unblock User
                                   </button>
@@ -261,14 +261,14 @@ const AllUsersPage = () => {
                                   <>
                                     <button
                                       onClick={() => toggleUserStatus(user._id, user.isBlocked)}
-                                      className="w-full px-4 py-2.5 text-sm text-left hover:bg-gray-50 font-medium text-rose-600 transition-colors border-b border-gray-50"
+                                      className="w-full px-4 py-2.5 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-700 font-medium text-rose-600 dark:text-rose-400 transition-colors border-b border-gray-50 dark:border-slate-700 cursor-pointer"
                                     >
                                       🚫 Block User
                                     </button>
                                     {user.role?.toLowerCase() === 'donor' && (
                                       <button
                                         onClick={() => changeUserRole(user._id, 'Volunteer')}
-                                        className="w-full px-4 py-2.5 text-sm text-left text-gray-700 hover:bg-gray-50 font-medium transition-colors"
+                                        className="w-full px-4 py-2.5 text-sm text-left text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-700 font-medium transition-colors cursor-pointer"
                                       >
                                         🤝 Make Volunteer
                                       </button>
@@ -276,7 +276,7 @@ const AllUsersPage = () => {
                                     {user.role?.toLowerCase() !== 'admin' && (
                                       <button
                                         onClick={() => changeUserRole(user._id, 'Admin')}
-                                        className="w-full px-4 py-2.5 text-sm text-left text-gray-700 hover:bg-gray-50 font-medium transition-colors"
+                                        className="w-full px-4 py-2.5 text-sm text-left text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-700 font-medium transition-colors cursor-pointer"
                                       >
                                         👑 Make Admin
                                       </button>

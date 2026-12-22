@@ -6,7 +6,7 @@ import LimitedDonationCards from "@/components/LimitedDonationCards";
 
 export default function Home() {
   return (
-    <div className="bg-[#F3EDC8">
+    <div className="bg-slate-50/60 dark:bg-slate-950 font-sans">
      <Banner/>
      <LimitedDonationCards/>
      <ContactUs/>

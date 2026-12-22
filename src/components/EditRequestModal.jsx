@@ -59,7 +59,7 @@ const EditRequestModal = ({ isModalOpen, setIsModalOpen, editingRequest }) => {
     <Modal isOpen={isModalOpen} onOpenChange={setIsModalOpen}>
       <Modal.Backdrop>
         <Modal.Container>
-          <Modal.Dialog className="dark text-white bg-[#7D0A0A] border border-white/10 p-6 rounded-2xl w-full max-w-lg mx-auto">
+          <Modal.Dialog className="dark text-white bg-[#7D0A0A] dark:bg-slate-900 border border-white/10 dark:border-slate-700 p-6 rounded-2xl w-full max-w-lg mx-auto">
             <div className="p-6">
               <Form
                 onSubmit={handleSubmit(onSubmit)}
@@ -74,8 +74,8 @@ const EditRequestModal = ({ isModalOpen, setIsModalOpen, editingRequest }) => {
                       defaultValue={editingRequest?.recipientName}
                       label="Recipient Name"
                       className="w-full 
-                      text-black
-                      bg-white border-white/10 hover:border-pink-500/50 focus-within:!border-pink-500 p-3"
+                      text-black dark:text-slate-100
+                      bg-white dark:bg-slate-800 border-white/10 dark:border-slate-700 hover:border-pink-500/50 focus-within:!border-pink-500 p-3"
                       labelPlacement="outside"
                       placeholder="e.g. John Doe"
                       {...register("name", {
@@ -94,11 +94,11 @@ const EditRequestModal = ({ isModalOpen, setIsModalOpen, editingRequest }) => {
                       id="districts"
                       defaultValue={editingRequest?.recipientDistrict || ""}
                       {...register("districts", { required: "District is required" })}
-                      className="w-full bg-white border border-white/10 text-black hover:border-pink-500/50 focus:border-pink-500 p-3 rounded-xl mt-1 outline-none"
+                      className="w-full bg-white dark:bg-slate-800 border border-white/10 dark:border-slate-700 text-black dark:text-slate-100 hover:border-pink-500/50 focus:border-pink-500 p-3 rounded-xl mt-1 outline-none"
                     >
-                      <option value="" disabled className="bg-slate-950 text-slate-400">Select a District</option>
+                      <option value="" disabled className="bg-white dark:bg-slate-900 text-slate-400">Select a District</option>
                       {DISTRICTS.map((dis) => (
-                        <option key={dis.id} value={dis.name} className="bg-slate-950 text-white">
+                        <option key={dis.id} value={dis.name} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
                           {dis.name}
                         </option>
                       ))}
@@ -114,9 +114,9 @@ const EditRequestModal = ({ isModalOpen, setIsModalOpen, editingRequest }) => {
                     <Input
                       id="date"
                       defaultValue={editingRequest?.donationDate}
-                      className="w-full bg-white
-                      text-black
-                      border-white/10 hover:border-pink-500/50 focus-within:!border-pink-500 p-3"
+                      className="w-full bg-white dark:bg-slate-800
+                      text-black dark:text-slate-100
+                      border-white/10 dark:border-slate-700 hover:border-pink-500/50 focus-within:!border-pink-500 p-3"
                       type="date"
                       label="Date"
                       labelPlacement="outside"
@@ -136,9 +136,9 @@ const EditRequestModal = ({ isModalOpen, setIsModalOpen, editingRequest }) => {
                       label="Available Blood Group"
                       labelPlacement="outside"
                       placeholder="e.g. A+"
-                      className="w-full bg-white
-                      text-black
-                      border-white/10 hover:border-pink-500/50 focus-within:!border-pink-500 p-3"
+                      className="w-full bg-white dark:bg-slate-800
+                      text-black dark:text-slate-100
+                      border-white/10 dark:border-slate-700 hover:border-pink-500/50 focus-within:!border-pink-500 p-3"
                       {...register("bloodGroup", {
                         required: "Blood Group is required",
                       })}
@@ -149,7 +149,7 @@ const EditRequestModal = ({ isModalOpen, setIsModalOpen, editingRequest }) => {
 
                 <Button
                   type="submit"
-                  className="bg-gradient-to-r from-red-300 to-red-700 text-black font-bold h-11 px-6 shadow-lg shadow-pink-500/10 w-full"
+                  className="bg-gradient-to-r from-red-300 to-red-700 dark:from-red-700 dark:to-rose-600 text-black dark:text-white font-bold h-11 px-6 shadow-lg shadow-pink-500/10 w-full"
                   radius="lg"
                 >
                   Update Request Now

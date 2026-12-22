@@ -7,6 +7,7 @@ import { FaUser, FaSignOutAlt, FaThLarge, FaBars, FaTimes } from "react-icons/fa
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import toast from "react-hot-toast";
 import { authClient, useSession } from "@/lib/auth-client";
 
@@ -44,7 +45,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-white/10 backdrop-blur-md px-6 py-4" style={{ backgroundColor: 'rgba(125, 10, 10, 0.92)' }}>
+    <nav className="sticky top-0 z-50 w-full border-b border-white/10 backdrop-blur-md px-6 py-4 bg-[#7D0A0A]/92 dark:bg-[#2a0608]/95 dark:border-rose-900/30">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
 
         {/* LOGO SECTION */}
@@ -84,7 +85,8 @@ export default function Navbar() {
         </div>
 
         {/* RIGHT ACTIONS (DESKTOP) */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden md:flex items-center gap-4">
+          <ThemeToggle variant="navbar" />
           {!session && (
             <div className="flex gap-5">
               <Link href='/login'>
@@ -115,12 +117,12 @@ export default function Navbar() {
                       height={36}
                       className="w-9 h-9 rounded-full object-cover border border-white/20 shadow-md"
                       src={session.user.image || "/fallback-avatar.png"}
-                      alt="avatar"
+                      alt={`${session.user.name || 'User'}'s profile picture`}
                     />
                   </button>
 
                   {dropdownOpen && (
-                    <div className="absolute right-0 mt-3 w-56 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl py-2 z-50" style={{ backgroundColor: '#610808' }}>
+                    <div className="absolute right-0 mt-3 w-56 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl py-2 z-50 bg-[#610808] dark:bg-slate-900 dark:border-slate-700">
                       <div className="px-4 py-2.5 border-b border-white/10 mb-1.5 cursor-default">
                         <p className="text-[10px] text-rose-300 font-bold uppercase tracking-wider">
                           {userRole} Account
@@ -155,8 +157,9 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* MOBILE HAMBURGER BUTTON (FIXED: Added this block) */}
-        <div className="flex md:hidden items-center">
+        {/* MOBILE HAMBURGER BUTTON */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle variant="navbar-compact" />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="text-white text-xl p-2 focus:outline-none cursor-pointer"
@@ -170,7 +173,7 @@ export default function Navbar() {
 
       {/* MOBILE DRAWER */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-4 border border-white/10 rounded-2xl p-4 flex flex-col gap-3 shadow-xl" style={{ backgroundColor: '#610808' }}>
+        <div className="md:hidden mt-4 border border-white/10 rounded-2xl p-4 flex flex-col gap-3 shadow-xl bg-[#610808] dark:bg-slate-900 dark:border-slate-700">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}

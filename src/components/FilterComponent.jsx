@@ -129,16 +129,16 @@ export default function FilterComponent() {
 
   return (
     <div className="w-full relative z-10 mb-8">
-      <Card className="bg-white/80 border border-slate-200/60 backdrop-blur-md p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl" radius="none">
+      <Card className="bg-white/80 dark:bg-slate-900/90 border border-slate-200/60 dark:border-slate-800 backdrop-blur-md p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl" radius="none">
         <div className="gap-5 grid grid-cols-1 md:grid-cols-4 items-stretch md:items-end">
 
           {/* Blood Group */}
           <div className="flex flex-col gap-2">
-            <Label className="text-xs font-bold uppercase tracking-wider text-slate-500">Blood Group</Label>
+            <Label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Blood Group</Label>
             <select
               value={bloodGroup}
               onChange={(e) => setBloodGroup(e.target.value)}
-              className="w-full bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all cursor-pointer shadow-sm"
+              className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all cursor-pointer shadow-sm"
             >
               <option value="">Select Group</option>
               {BLOOD_GROUPS.map((group) => (
@@ -149,14 +149,14 @@ export default function FilterComponent() {
 
           {/* District */}
           <div className="flex flex-col gap-2">
-            <Label className="text-xs font-bold uppercase tracking-wider text-slate-500">District</Label>
+            <Label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">District</Label>
             <select
               value={recipientDistrict}
               onChange={(e) => {
                 setrecipientDistrict(e.target.value);
                 setRecipientUpazila("");
               }}
-              className="w-full bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all cursor-pointer shadow-sm"
+              className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all cursor-pointer shadow-sm"
             >
               <option value="">Select District</option>
               {DISTRICTS.map((dist) => (
@@ -167,12 +167,12 @@ export default function FilterComponent() {
 
           {/* Upazila */}
           <div className="flex flex-col gap-2">
-            <Label className="text-xs font-bold uppercase tracking-wider text-slate-500">Upazila / Thana</Label>
+            <Label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Upazila / Thana</Label>
             <select
               disabled={!recipientDistrict}
               value={recipientUpazila}
               onChange={(e) => setRecipientUpazila(e.target.value)}
-              className="w-full bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all disabled:bg-slate-50 disabled:text-slate-400 cursor-pointer shadow-sm"
+              className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all disabled:bg-slate-50 dark:disabled:bg-slate-800/50 disabled:text-slate-400 dark:disabled:text-slate-500 cursor-pointer shadow-sm"
             >
               <option value="">
                 {!recipientDistrict ? 'Choose District First' : 'Select Upazila'}
@@ -195,7 +195,7 @@ export default function FilterComponent() {
             <Button
               onClick={handleReset}
               variant="bordered"
-              className="border-slate-200 bg-white text-slate-500 h-10 px-3 min-w-10 w-10 rounded-xl shadow-sm"
+              className="border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 h-10 px-3 min-w-10 w-10 rounded-xl shadow-sm"
             >
               <FaHistory size={13} />
             </Button>

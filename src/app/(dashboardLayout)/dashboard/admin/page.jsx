@@ -87,10 +87,10 @@ const AdminDashboard = () => {
 
       {/* Heading Area */}
       <motion.div className="text-center sm:text-left space-y-1" variants={itemVariants}>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
           Overview
         </h1>
-        <p className="text-sm text-slate-500 font-medium">
+        <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
           Track and manage all operations.
         </p>
       </motion.div>
@@ -107,15 +107,15 @@ const AdminDashboard = () => {
             variants={itemVariants}
             whileHover={{ y: -6, scale: 1.02, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
             whileTap={{ scale: 0.98 }}
-            className="group rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 text-center shadow-md border border-slate-100 transition-shadow duration-300"
+            className="group rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 p-5 sm:p-6 text-center shadow-md border border-slate-100 dark:border-slate-800 transition-shadow duration-300"
           >
-            <div className="mx-auto mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-red-50 text-red-500 transition-colors group-hover:bg-red-500 group-hover:text-white duration-300">
+            <div className="mx-auto mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-red-50 text-red-500 dark:bg-rose-500/15 dark:text-rose-400 transition-colors group-hover:bg-red-500 group-hover:text-white duration-300">
               <FiUsers className="text-xl sm:text-2xl" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-gray-900 truncate">
+            <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
               {totalDonors > 0 ? `${totalDonors}+` : "0"}
             </h3>
-            <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 font-bold group-hover:text-red-500 transition-colors duration-300">
+            <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold group-hover:text-red-500 dark:group-hover:text-rose-400 transition-colors duration-300">
               Active Donors
             </p>
           </motion.div>
@@ -125,15 +125,15 @@ const AdminDashboard = () => {
             variants={itemVariants}
             whileHover={{ y: -6, scale: 1.02, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
             whileTap={{ scale: 0.98 }}
-            className="group rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 text-center shadow-md border border-slate-100 transition-shadow duration-300"
+            className="group rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 p-5 sm:p-6 text-center shadow-md border border-slate-100 dark:border-slate-800 transition-shadow duration-300"
           >
-            <div className="mx-auto mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-500 transition-colors group-hover:bg-emerald-500 group-hover:text-white duration-300">
+            <div className="mx-auto mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-400 transition-colors group-hover:bg-emerald-500 group-hover:text-white duration-300">
               <BiDollar className="text-xl sm:text-2xl" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-gray-900 break-all sm:break-words">
+            <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 break-all sm:break-words">
               ${totalFunding.toLocaleString(undefined, { maximumFractionDigits: 0 })}
             </h3>
-            <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 font-bold group-hover:text-emerald-500 transition-colors duration-300">
+            <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors duration-300">
               Total Funding
             </p>
           </motion.div>
@@ -143,15 +143,15 @@ const AdminDashboard = () => {
             variants={itemVariants}
             whileHover={{ y: -6, scale: 1.02, boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" }}
             whileTap={{ scale: 0.98 }}
-            className="group rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 text-center shadow-md border border-slate-100 transition-shadow duration-300 sm:col-span-2 lg:col-span-1"
+            className="group rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 p-5 sm:p-6 text-center shadow-md border border-slate-100 dark:border-slate-800 transition-shadow duration-300 sm:col-span-2 lg:col-span-1"
           >
-            <div className="mx-auto mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-blue-50 text-blue-500 transition-colors group-hover:bg-blue-500 group-hover:text-white duration-300">
+            <div className="mx-auto mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-blue-50 text-blue-500 dark:bg-sky-500/15 dark:text-sky-400 transition-colors group-hover:bg-blue-500 group-hover:text-white duration-300">
               <FiHeart className="text-xl sm:text-2xl" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-gray-900 truncate">
+            <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
               {totalRequests}
             </h3>
-            <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 font-bold group-hover:text-blue-500 transition-colors duration-300">
+            <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold group-hover:text-blue-500 dark:group-hover:text-sky-400 transition-colors duration-300">
               Total Requests
             </p>
           </motion.div>

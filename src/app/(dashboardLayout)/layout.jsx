@@ -5,7 +5,7 @@ const DashboardLayout = ({ children }) => {
   return (
     // FIX: Changed 'flex' to 'flex-col md:flex-row' to stack layout vertically on mobile 
     // and layout horizontally on desktop screens.
-    <div className='min-h-screen flex flex-col md:flex-row bg-[#F3EDC8]'>
+    <div className='min-h-screen flex flex-col md:flex-row bg-[#F3EDC8] dark:bg-slate-950 transition-colors'>
       <DashboardSidebar />
 
       {/* FIX: Removed 'mx-auto' on mobile so it doesn't leave gaps, and added flex-1 to occupy remaining space */}

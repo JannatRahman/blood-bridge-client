@@ -18,10 +18,10 @@ export default function DonationCard({ donation }) {
   const currentDonation = donation;
 
   return (
-    <div className="group w-full max-w-sm mx-auto bg-white rounded-3xl border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+    <div className="group w-full max-w-sm mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-md dark:shadow-black/40 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
 
       {/* Header */}
-      <div className="p-5 sm:p-6 bg-gradient-to-br from-rose-50 via-white to-red-50">
+      <div className="p-5 sm:p-6 bg-gradient-to-br from-rose-50 via-white to-red-50 dark:from-slate-800/90 dark:via-slate-900 dark:to-rose-950/30">
 
         {/* Blood Group */}
         <div className="flex items-center justify-between mb-4">
@@ -32,8 +32,8 @@ export default function DonationCard({ donation }) {
 
           <span
             className={`px-3 py-1 rounded-full text-xs font-semibold ${currentDonation?.status === "Pending"
-              ? "bg-amber-100 text-amber-700"
-              : "bg-green-100 text-green-700"
+              ? "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+              : "bg-green-100 text-green-700 dark:bg-emerald-500/15 dark:text-emerald-300"
               }`}
           >
             {currentDonation?.status}
@@ -48,15 +48,15 @@ export default function DonationCard({ donation }) {
         {/* Info Section */}
         <div className="mt-5 pt-5 space-y-3">
 
-          <div className="flex items-center gap-3 text-sm text-gray-700">
-            <Person size={16} className="text-red-800 shrink-0" />
+          <div className="flex items-center gap-3 text-sm text-gray-700 dark:text-slate-300">
+            <Person size={16} className="text-red-800 dark:text-rose-400 shrink-0" />
             <span className="truncate">
               {currentDonation?.recipientName}
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-sm text-gray-700">
-            <MapPin size={16} className="text-red-800 shrink-0" />
+          <div className="flex items-center gap-3 text-sm text-gray-700 dark:text-slate-300">
+            <MapPin size={16} className="text-red-800 dark:text-rose-400 shrink-0" />
             <span className="truncate">
               {currentDonation?.recipientUpazila},{" "}
               {currentDonation?.recipientDistrict}
@@ -65,13 +65,13 @@ export default function DonationCard({ donation }) {
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
 
-            <div className="flex items-center gap-2 text-sm text-gray-700">
-              <Calendar size={16} className="text-red-800" />
+            <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-300">
+              <Calendar size={16} className="text-red-800 dark:text-rose-400" />
               <span>{currentDonation?.donationDate}</span>
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-gray-700">
-              <Clock size={16} className="text-red-800" />
+            <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-300">
+              <Clock size={16} className="text-red-800 dark:text-rose-400" />
               <span>{currentDonation?.donationTime}</span>
             </div>
 
@@ -80,9 +80,9 @@ export default function DonationCard({ donation }) {
       </div>
 
       {/* Footer */}
-      <div className="p-4 sm:p-5 border-t border-gray-100">
+      <div className="p-4 sm:p-5 border-t border-gray-100 dark:border-slate-800">
         <Link href={`/requests/${currentDonation._id}`}>
-          <button className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-rose-50 hover:bg-[#7D0A0A] text-[#7D0A0A] hover:text-white font-bold text-sm transition-all duration-300 cursor-pointer shadow-sm group/btn">
+          <button className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 hover:bg-[#7D0A0A] dark:hover:bg-[#7D0A0A] text-[#7D0A0A] dark:text-rose-200 hover:text-white dark:hover:text-white font-bold text-sm transition-all duration-300 cursor-pointer shadow-sm group/btn">
             <span>View Details & Donate</span>
             <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#7D0A0A] text-white group-hover/btn:bg-white group-hover/btn:text-[#7D0A0A] transition-all duration-300">
               <ArrowRight size={16} />

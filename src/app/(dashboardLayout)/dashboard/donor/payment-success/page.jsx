@@ -37,28 +37,28 @@ export default async function PaymentSuccess({ searchParams }) {
   // console.log(session);
 
   return (
-    <div className="min-h-screen bg-red-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-2xl bg-white rounded-3xl shadow-lg border border-red-100 p-8 md:p-12 text-center">
+    <div className="min-h-screen bg-red-50 dark:bg-transparent flex items-center justify-center px-4">
+      <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-red-100 dark:border-slate-800 p-8 md:p-12 text-center">
 
         <div className="flex justify-center mb-6">
-          <div className="w-24 h-24 rounded-full bg-red-100 flex items-center justify-center">
-            <CircleCheckFill className="w-14 h-14 text-[#7D0A0A]" />
+          <div className="w-24 h-24 rounded-full bg-red-100 dark:bg-rose-950/60 flex items-center justify-center">
+            <CircleCheckFill className="w-14 h-14 text-[#7D0A0A] dark:text-rose-400" />
           </div>
         </div>
 
-        <h1 className="text-4xl font-bold text-gray-900 mb-3">
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-slate-100 mb-3">
           Fund Received!
         </h1>
 
-        <p className="text-gray-600 text-lg mb-8">
+        <p className="text-gray-600 dark:text-slate-400 text-lg mb-8">
           Thank you{' '}
-          <span className="text-slate-700 ml-2 font-semibold">
+          <span className="text-slate-700 dark:text-slate-100 ml-2 font-semibold">
             {email}
           </span>
           . Your donation has been processed successfully.
         </p>
 
-        <div className="border-t border-red-100 my-8"></div>
+        <div className="border-t border-red-100 dark:border-slate-800 my-8"></div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
@@ -70,7 +70,7 @@ export default async function PaymentSuccess({ searchParams }) {
 
           <Link
             href="/funding"
-            className="px-6 py-3 rounded-xl border border-red-200 hover:bg-red-50 text-[#7D0A0A] font-medium transition"
+            className="px-6 py-3 rounded-xl border border-red-200 dark:border-rose-800/70 hover:bg-red-50 dark:hover:bg-rose-950/50 text-[#7D0A0A] dark:text-rose-300 font-medium transition"
           >
             Back to Funding Page
           </Link>

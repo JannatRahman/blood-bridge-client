@@ -15,14 +15,14 @@ export default function FundingPageClient({ initialFunds }) {
   return (
     <>
       {/* HEADER SECTION */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gray-200 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gray-200 dark:border-slate-800 pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">Organization Funds</h1>
-          <p className="text-sm text-gray-500 mt-1">View community contributions or back our mission directly.</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-slate-100">Organization Funds</h1>
+          <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">View community contributions or back our mission directly.</p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 bg-[#7D0A0A] hover:bg-red-800 text-white font-medium text-sm px-6 py-3 rounded-xl transition shadow-md shadow-red-200 active:scale-[0.98] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 bg-[#7D0A0A] hover:bg-red-800 text-white font-medium text-sm px-6 py-3 rounded-xl transition shadow-md shadow-red-200 dark:shadow-black/30 active:scale-[0.98] cursor-pointer"
         >
           <CirclePlus width={16} height={16} />
           Give Fund
@@ -31,44 +31,44 @@ export default function FundingPageClient({ initialFunds }) {
 
       {/* METRICS SUMMARY CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-        <div className="bg-white border border-gray-100 p-5 rounded-2xl shadow-xs">
-          <p className="text-xs font-bold text-red-500 uppercase tracking-wider">Total Raised</p>
-          <p className="text-2xl font-black text-gray-900 mt-1">${totalFunds.toLocaleString()}</p>
+        <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-2xl shadow-xs">
+          <p className="text-xs font-bold text-red-500 dark:text-rose-400 uppercase tracking-wider">Total Raised</p>
+          <p className="text-2xl font-black text-gray-900 dark:text-slate-100 mt-1">${totalFunds.toLocaleString()}</p>
         </div>
-        <div className="bg-white border border-gray-100 p-5 rounded-2xl shadow-xs">
-          <p className="text-xs font-bold text-red-500 uppercase tracking-wider">Total Donors</p>
-          <p className="text-2xl font-black text-gray-900 mt-1">{funds.length}</p>
+        <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-2xl shadow-xs">
+          <p className="text-xs font-bold text-red-500 dark:text-rose-400 uppercase tracking-wider">Total Donors</p>
+          <p className="text-2xl font-black text-gray-900 dark:text-slate-100 mt-1">{funds.length}</p>
         </div>
       </div>
 
       {/* FUNDS TABLE */}
-      <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50/70 border-b border-gray-100 text-gray-500 text-xs font-semibold uppercase tracking-wider">
+              <tr className="bg-gray-50/70 dark:bg-slate-800/80 border-b border-gray-100 dark:border-slate-800 text-gray-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
                 <th className="py-4 px-6">Donor Name</th>
                 <th className="py-4 px-6">Fund Amount</th>
                 <th className="py-4 px-6">Funding Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-sm">
+            <tbody className="divide-y divide-gray-100 dark:divide-slate-800 text-sm">
               {funds.map((fund) => (
-                <tr key={fund.id} className="hover:bg-gray-50/50 transition-colors">
-                  <td className="py-4 px-6 font-medium text-gray-700">
+                <tr key={fund.id} className="hover:bg-gray-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                  <td className="py-4 px-6 font-medium text-gray-700 dark:text-slate-200">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                      <div className="w-7 h-7 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 dark:text-slate-400">
                         <Person width={14} height={14} />
                       </div>
                       {fund.name}
                     </div>
                   </td>
-                  <td className="py-4 px-6 font-semibold text-emerald-600">
+                  <td className="py-4 px-6 font-semibold text-emerald-600 dark:text-emerald-400">
                     ${fund.amount.toFixed(2)}
                   </td>
-                  <td className="py-4 px-6 text-gray-400">
+                  <td className="py-4 px-6 text-gray-400 dark:text-slate-400">
                     <div className="flex items-center gap-2">
-                      <Calendar width={14} height={14} className="text-gray-400" />
+                      <Calendar width={14} height={14} className="text-gray-400 dark:text-slate-500" />
                       {fund.date}
                     </div>
                   </td>
@@ -81,11 +81,11 @@ export default function FundingPageClient({ initialFunds }) {
 
       {/* STRIPE PAYMENT MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 relative text-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/70 backdrop-blur-xs">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-3xl shadow-2xl p-8 relative text-center">
             <button
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition cursor-pointer"
+              className="absolute top-5 right-5 text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 transition cursor-pointer"
             >
               <Xmark width={18} height={18} />
             </button>
@@ -160,13 +160,13 @@ function CheckoutForm({ onSuccess, onCancel }) {
   if (phase === "amount") {
     return (
       <form onSubmit={handleInitialSubmit} className="flex flex-col items-center">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Make a Contribution</h2>
-        <p className="text-sm text-gray-500 max-w-xs mb-6 leading-relaxed">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-2">Make a Contribution</h2>
+        <p className="text-sm text-gray-500 dark:text-slate-400 max-w-xs mb-6 leading-relaxed">
           Enter the amount you wish to donate to support our lifesaving operations.
         </p>
 
         <div className="w-full relative mb-6">
-          <span className="absolute left-5 top-1/2 -translate-y-1/2 text-xl font-bold text-gray-400">
+          <span className="absolute left-5 top-1/2 -translate-y-1/2 text-xl font-bold text-gray-400 dark:text-slate-500">
             $
           </span>
           <input
@@ -177,7 +177,7 @@ function CheckoutForm({ onSuccess, onCancel }) {
             value={amount === "0.00" ? "" : amount}
             placeholder="0.00"
             onChange={(e) => setAmount(e.target.value)}
-            className="w-full bg-gray-50/70 border border-gray-100 rounded-2xl pl-10 pr-10 py-4 text-xl font-bold text-gray-700 text-left focus:outline-none focus:ring-2 focus:ring-red-100 focus:bg-white transition"
+            className="w-full bg-gray-50/70 dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl pl-10 pr-10 py-4 text-xl font-bold text-gray-700 dark:text-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-red-100 dark:focus:ring-rose-500/30 focus:bg-white dark:focus:bg-slate-800 transition"
           />
           <div className="absolute right-5 top-1/2 -translate-y-1/2 flex flex-col text-gray-400 pointer-events-none text-xs">
             ▲<span className="mt-[-4px]">▼</span>
@@ -186,7 +186,7 @@ function CheckoutForm({ onSuccess, onCancel }) {
 
         <button
           type="submit"
-          className="w-full bg-[#7D0A0A] hover:bg-red-800 text-white font-bold text-base py-4 rounded-2xl transition shadow-md shadow-red-200 active:scale-[0.99] cursor-pointer mb-4"
+          className="w-full bg-[#7D0A0A] hover:bg-red-800 text-white font-bold text-base py-4 rounded-2xl transition shadow-md shadow-red-200 dark:shadow-black/30 active:scale-[0.99] cursor-pointer mb-4"
         >
           Confirm & Pay
         </button>
@@ -194,7 +194,7 @@ function CheckoutForm({ onSuccess, onCancel }) {
         <button
           type="button"
           onClick={onCancel}
-          className="text-sm font-semibold text-gray-400 hover:text-gray-600 transition bg-transparent border-0 cursor-pointer"
+          className="text-sm font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 transition bg-transparent border-0 cursor-pointer"
         >
           Maybe later
         </button>
@@ -205,26 +205,26 @@ function CheckoutForm({ onSuccess, onCancel }) {
   return (
     <form onSubmit={handleFinalSubmit} className="space-y-5 text-left">
       <div>
-        <h2 className="text-xl font-bold text-gray-900 mb-1">Complete Donation</h2>
-        <p className="text-xs text-gray-500 mb-4">You are donating <span className="font-bold text-gray-800">${parseFloat(amount).toFixed(2)}</span></p>
+        <h2 className="text-xl font-bold text-gray-900 dark:text-slate-100 mb-1">Complete Donation</h2>
+        <p className="text-xs text-gray-500 dark:text-slate-400 mb-4">You are donating <span className="font-bold text-gray-800 dark:text-slate-100">${parseFloat(amount).toFixed(2)}</span></p>
       </div>
 
       <div>
-        <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Donor Name</label>
+        <label className="block text-xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-2">Donor Name</label>
         <input
           type="text"
           required
           placeholder="e.g. John Doe"
           value={donorName}
           onChange={(e) => setDonorName(e.target.value)}
-          className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-red-500 transition"
+          className="w-full bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-gray-900 dark:text-slate-100 focus:outline-none focus:border-red-500 transition"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Card details</label>
-        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 min-h-[48px]">
-          <span className="text-xs text-gray-400 italic">[Stripe Card Component placeholder]</span>
+        <label className="block text-xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-2">Card details</label>
+        <div className="bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-4 min-h-[48px]">
+          <span className="text-xs text-gray-400 dark:text-slate-500 italic">[Stripe Card Component placeholder]</span>
         </div>
       </div>
 
@@ -232,7 +232,7 @@ function CheckoutForm({ onSuccess, onCancel }) {
         <button
           type="button"
           onClick={() => setPhase("amount")}
-          className="w-1/3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm py-3 rounded-xl transition cursor-pointer"
+          className="w-1/3 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 font-semibold text-sm py-3 rounded-xl transition cursor-pointer"
         >
           Back
         </button>

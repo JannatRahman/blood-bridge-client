@@ -30,6 +30,7 @@ import { uploadImage } from '../utils/uploadImage';
 import toast from 'react-hot-toast';
 import { redirect } from 'next/navigation';
 import { BsGoogle } from 'react-icons/bs';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const DISTRICTS = [
   { id: "1", name: "Cumilla" }, { id: "2", name: "Feni" }, { id: "3", name: "Brahmanbaria" },
@@ -210,14 +211,17 @@ export default function RegistrationForm() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-white rounded-2xl shadow-sm p-8 border border-2 border-[#7D0A0A]">
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center p-4 relative">
+      <div className="fixed top-4 right-4 z-50">
+        <ThemeToggle variant="surface" />
+      </div>
+      <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-sm p-8 border-2 border-[#7D0A0A] dark:border-rose-800/80">
 
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-extrabold text-[#7D0A0A] tracking-tight mb-2">
+          <h1 className="text-3xl font-extrabold text-[#7D0A0A] dark:text-rose-400 tracking-tight mb-2">
             New Here? Register yourself.
           </h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-slate-400">
             Create an account to become a donor and save lives
           </p>
         </div>
@@ -227,7 +231,7 @@ export default function RegistrationForm() {
           {/* Image upload workflow */}
           <div className="flex flex-col items-center justify-center mb-6">
             <label htmlFor="image" className="relative group cursor-pointer flex flex-col items-center">
-              <div className="w-24 h-24 rounded-full overflow-hidden border border-dashed border-gray-300 bg-gray-50 flex items-center justify-center relative">
+              <div className="w-24 h-24 rounded-full overflow-hidden border border-dashed border-gray-300 dark:border-slate-600 bg-gray-50 dark:bg-slate-800 flex items-center justify-center relative">
                 {previewImage ? (
                   <Image
                     src={previewImage}
@@ -236,16 +240,16 @@ export default function RegistrationForm() {
                     className="object-cover"
                   />
                 ) : (
-                  <Person className="w-8 h-8 text-gray-400" />
+                  <Person className="w-8 h-8 text-gray-400 dark:text-slate-500" />
                 )}
                 <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-full">
                   <Camera className="text-white w-5 h-5" />
                 </div>
               </div>
-              <div className="absolute bottom-6 right-0 bg-white p-1.5 rounded-full shadow-md border border-gray-100 flex items-center justify-center pointer-events-none">
-                <Camera className="text-gray-600 w-3.5 h-3.5" />
+              <div className="absolute bottom-6 right-0 bg-white dark:bg-slate-800 p-1.5 rounded-full shadow-md border border-gray-100 dark:border-slate-700 flex items-center justify-center pointer-events-none">
+                <Camera className="text-gray-600 dark:text-slate-300 w-3.5 h-3.5" />
               </div>
-              <span className="text-sm font-semibold text-gray-700 mt-2">Profile Photo</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300 mt-2">Profile Photo</span>
             </label>
 
             <input
@@ -266,16 +270,16 @@ export default function RegistrationForm() {
 
             {/* Full Name */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">Full Name</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Full Name</span>
               <Input
                 {...register("fullName", { required: 'Name is required' })}
                 placeholder="Enter Your Name"
-                startContent={<Person className="text-gray-400 w-4 h-4" />}
+                startContent={<Person className="text-gray-400 dark:text-slate-500 w-4 h-4" />}
                 className="w-full"
                 isInvalid={!!errors.fullName}
                 errorMessage={errors.fullName?.message}
                 classNames={{
-                  inputWrapper: "h-12 border border-gray-200 focus-within:border-gray-400"
+                  inputWrapper: "h-12 border border-gray-200 dark:border-slate-700 dark:bg-slate-800 focus-within:border-gray-400 dark:focus-within:border-rose-500"
                 }}
               />
               {
@@ -285,17 +289,17 @@ export default function RegistrationForm() {
 
             {/* Email Address */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">Email Address</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Email Address</span>
               <Input
                 {...register("email", { required: 'Email is required' })}
                 type="email"
                 placeholder="donor@gmail.com"
-                startContent={<Envelope className="text-gray-400 w-4 h-4" />}
+                startContent={<Envelope className="text-gray-400 dark:text-slate-500 w-4 h-4" />}
                 className="w-full"
                 isInvalid={!!errors.email}
                 errorMessage={errors.email?.message}
                 classNames={{
-                  inputWrapper: "h-12 border border-gray-200 focus-within:border-gray-400"
+                  inputWrapper: "h-12 border border-gray-200 dark:border-slate-700 dark:bg-slate-800 focus-within:border-gray-400 dark:focus-within:border-rose-500"
                 }}
               />
               {
@@ -305,7 +309,7 @@ export default function RegistrationForm() {
 
             {/* Phone Number */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">Phone Number</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Phone Number</span>
               <Input
                 {...register("phoneNumber", {
                   required: 'Number is required',
@@ -314,12 +318,12 @@ export default function RegistrationForm() {
                 })}
                 type="tel"
                 placeholder="01822334455"
-                startContent={<Smartphone className="text-gray-400 w-4 h-4" />}
+                startContent={<Smartphone className="text-gray-400 dark:text-slate-500 w-4 h-4" />}
                 className="w-full"
                 isInvalid={!!errors.phoneNumber}
                 errorMessage={errors.phoneNumber?.message}
                 classNames={{
-                  inputWrapper: "h-12 border border-pink-200 bg-blue-50/40 focus-within:border-pink-300"
+                  inputWrapper: "h-12 border border-pink-200 bg-blue-50/40 dark:border-slate-700 dark:bg-slate-800 focus-within:border-pink-300 dark:focus-within:border-rose-500"
                 }}
               />
               {
@@ -329,7 +333,7 @@ export default function RegistrationForm() {
 
             {/* Gender Field */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">Gender</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Gender</span>
               <Select
                 aria-label="Gender"
                 placeholder="Select Gender"
@@ -339,8 +343,8 @@ export default function RegistrationForm() {
                 selectedKeys={watch('gender') ? [watch('gender')] : []}
                 onSelectionChange={(keys) => setValue('gender', Array.from(keys)[0]?.toString() || '', { shouldValidate: true })}
               >
-                <Select.Trigger className="h-12 border border-gray-200 rounded-xl px-3 flex items-center gap-2 bg-white w-full text-left">
-                  <Person className="text-gray-400 w-4 h-4" />
+                <Select.Trigger className="h-12 border border-gray-200 dark:border-slate-700 rounded-xl px-3 flex items-center gap-2 bg-white dark:bg-slate-800 dark:text-slate-100 w-full text-left">
+                  <Person className="text-gray-400 dark:text-slate-500 w-4 h-4" />
                   <Select.Value />
                   <Select.Indicator className="ml-auto" />
                 </Select.Trigger>
@@ -363,7 +367,7 @@ export default function RegistrationForm() {
 
             {/* District Field */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">District</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">District</span>
               <Select
                 aria-label="District"
                 placeholder="Select District"
@@ -380,8 +384,8 @@ export default function RegistrationForm() {
                   setValue('upazila', '');
                 }}
               >
-                <Select.Trigger className="h-12 border border-gray-200 rounded-xl px-3 flex items-center gap-2 bg-white w-full text-left">
-                  <MapPin className="text-gray-400 w-4 h-4" />
+                <Select.Trigger className="h-12 border border-gray-200 dark:border-slate-700 rounded-xl px-3 flex items-center gap-2 bg-white dark:bg-slate-800 dark:text-slate-100 w-full text-left">
+                  <MapPin className="text-gray-400 dark:text-slate-500 w-4 h-4" />
                   <Select.Value />
                   <Select.Indicator className="ml-auto" />
                 </Select.Trigger>
@@ -403,7 +407,7 @@ export default function RegistrationForm() {
 
             {/* Upazila Dependent Field */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">Upazila</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Upazila</span>
               <Select
                 aria-label="Upazila"
                 placeholder={watchDistrictId ? "Select Upazila" : "Choose district first"}
@@ -420,7 +424,7 @@ export default function RegistrationForm() {
                 }}
               >
                 <Select.Trigger
-                  className={`h-12 border border-gray-200 rounded-xl px-3 flex items-center gap-2 bg-white w-full text-left ${!watchDistrict ? 'opacity-50 cursor-not-allowed bg-gray-50' : ''}`}
+                  className={`h-12 border border-gray-200 dark:border-slate-700 rounded-xl px-3 flex items-center gap-2 bg-white dark:bg-slate-800 dark:text-slate-100 w-full text-left ${!watchDistrict ? 'opacity-50 cursor-not-allowed bg-gray-50 dark:bg-slate-800/50' : ''}`}
                 >
                   <MapPin className="text-gray-400 w-4 h-4" />
                   <Select.Value />
@@ -452,7 +456,7 @@ export default function RegistrationForm() {
 
           {/* Role Selection */}
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-semibold text-gray-700">Select Your Role</span>
+            <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Select Your Role</span>
 
             <div className="grid grid-cols-2 gap-4">
               {ROLES.map((role) => {
@@ -464,14 +468,14 @@ export default function RegistrationForm() {
                     onClick={() => setValue('role', role)}
                     className={`h-12 rounded-xl font-bold border text-sm transition-all flex items-center justify-center gap-2
                       ${isSelected
-                        ? 'border-[#7D0A0A] bg-[#7D0A0A] text-white shadow-md'
-                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50'
+                        ? 'border-[#7D0A0A] bg-[#7D0A0A] text-white shadow-md dark:border-rose-600'
+                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700'
                       }`}
                   >
                     {role === 'Donor' ? (
-                      <Heart className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-[#7D0A0A]'}`} />
+                      <Heart className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-[#7D0A0A] dark:text-rose-400'}`} />
                     ) : (
-                      <Shield className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-blue-600'}`} />
+                      <Shield className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-blue-600 dark:text-sky-400'}`} />
                     )}
                     {role}
                   </button>
@@ -482,7 +486,7 @@ export default function RegistrationForm() {
 
           {/* Blood Group Grid Buttons */}
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-semibold text-gray-700">Blood Group</span>
+            <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Blood Group</span>
             <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
               {BLOOD_GROUPS.map((group) => {
                 const isSelected = watchBloodGroup === group;
@@ -493,8 +497,8 @@ export default function RegistrationForm() {
                     onClick={() => setValue('bloodGroup', group, { shouldValidate: true })}
                     className={`h-11 rounded-xl font-bold border text-sm transition-all flex items-center justify-center
                       ${isSelected
-                        ? 'border-[#7D0A0A] bg-[#BF3131] text-white shadow-sm'
-                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+                        ? 'border-[#7D0A0A] bg-[#BF3131] text-white shadow-sm dark:border-rose-500'
+                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700'
                       }`}
                   >
                     {group}
@@ -511,7 +515,7 @@ export default function RegistrationForm() {
 
             {/* Password Field */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">Password</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Password</span>
               <Input
                 {...register("password", {
                   required: 'Password is required',
@@ -520,10 +524,10 @@ export default function RegistrationForm() {
                 })}
                 type={showPassword ? "text" : "password"}
                 placeholder="........"
-                startContent={<Lock className="text-gray-400 w-4 h-4 flex-shrink-0" />}
+                startContent={<Lock className="text-gray-400 dark:text-slate-500 w-4 h-4 flex-shrink-0" />}
                 endContent={
                   <button
-                    className="focus:outline-none flex items-center justify-center h-full text-gray-400 hover:text-gray-600 transition-colors"
+                    className="focus:outline-none flex items-center justify-center h-full text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
                     type="button"
                     onClick={togglePasswordVisibility}
                   >
@@ -534,7 +538,7 @@ export default function RegistrationForm() {
                 isInvalid={!!errors.password}
                 errorMessage={errors.password?.message}
                 classNames={{
-                  inputWrapper: "h-12 border border-gray-200 focus-within:border-gray-400 flex items-center justify-between",
+                  inputWrapper: "h-12 border border-gray-200 dark:border-slate-700 dark:bg-slate-800 focus-within:border-gray-400 dark:focus-within:border-rose-500 flex items-center justify-between",
                   input: "w-full"
                 }}
               />
@@ -545,7 +549,7 @@ export default function RegistrationForm() {
 
             {/* Confirm Password Field */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-sm font-semibold text-gray-700">Confirm Password</span>
+              <span className="text-sm font-semibold text-gray-700 dark:text-slate-300">Confirm Password</span>
               <Input
                 {...register("confirmPassword", {
                   required: 'Please confirm your password',
@@ -553,10 +557,10 @@ export default function RegistrationForm() {
                 })}
                 type={showConfirmPassword ? "text" : "password"}
                 placeholder="........"
-                startContent={<ArrowChevronRight className="text-gray-400 w-4 h-4 flex-shrink-0" />}
+                startContent={<ArrowChevronRight className="text-gray-400 dark:text-slate-500 w-4 h-4 flex-shrink-0" />}
                 endContent={
                   <button
-                    className="focus:outline-none flex items-center justify-center h-full text-gray-400 hover:text-gray-600 transition-colors"
+                    className="focus:outline-none flex items-center justify-center h-full text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
                     type="button"
                     onClick={toggleConfirmPasswordVisibility}
                   >
@@ -567,7 +571,7 @@ export default function RegistrationForm() {
                 isInvalid={!!errors.confirmPassword}
                 errorMessage={errors.confirmPassword?.message}
                 classNames={{
-                  inputWrapper: "h-12 border border-gray-200 focus-within:border-gray-400 flex items-center justify-between",
+                  inputWrapper: "h-12 border border-gray-200 dark:border-slate-700 dark:bg-slate-800 focus-within:border-gray-400 dark:focus-within:border-rose-500 flex items-center justify-between",
                   input: "w-full"
                 }}
               />
@@ -582,24 +586,24 @@ export default function RegistrationForm() {
           <Button
             type="submit"
             isLoading={isUploading}
-            className="w-full h-12 bg-[#7D0A0A] text-white font-bold text-base rounded-xl hover:bg-[#BF3131] transition-colors mt-4 shadow-sm"
+            className="w-full h-12 bg-[#7D0A0A] text-white font-bold text-base rounded-xl hover:bg-[#BF3131] dark:bg-red-800 dark:hover:bg-red-700 transition-colors mt-4 shadow-sm"
           >
             {isUploading ? "Uploading Image..." : "Complete Registration"}
           </Button>
 
           <div className="relative flex py-5 items-center">
-            <div className="flex-grow border-t border-gray-200"></div>
-            <span className="flex-shrink mx-3 text-gray-400 text-[10px] font-medium uppercase tracking-wider">Or </span>
-            <div className="flex-grow border-t border-gray-200"></div>
+            <div className="flex-grow border-t border-gray-200 dark:border-slate-700"></div>
+            <span className="flex-shrink mx-3 text-gray-400 dark:text-slate-500 text-[10px] font-medium uppercase tracking-wider">Or </span>
+            <div className="flex-grow border-t border-gray-200 dark:border-slate-700"></div>
 
           </div>
           <Button
             onClick={handleGoogle}
-            className="w-full h-11 bg-[#7A1111] hover:bg-[#5F0D0D] text-white font-bold rounded-md text-sm mt-2 transition-colors shadow-sm">Register with google <BsGoogle /></Button>
+            className="w-full h-11 bg-[#7A1111] hover:bg-[#5F0D0D] dark:bg-red-800 dark:hover:bg-red-700 text-white font-bold rounded-md text-sm mt-2 transition-colors shadow-sm">Register with google <BsGoogle /></Button>
 
-          <div className="text-center text-sm text-gray-500 mt-4">
+          <div className="text-center text-sm text-gray-500 dark:text-slate-400 mt-4">
             Already have an account?{' '}
-            <a href="/login" className="text-[#7D0A0A] font-bold hover:underline">
+            <a href="/login" className="text-[#7D0A0A] dark:text-rose-400 font-bold hover:underline">
               Login here
             </a>
           </div>

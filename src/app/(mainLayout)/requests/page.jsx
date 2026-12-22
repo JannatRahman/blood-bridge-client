@@ -46,10 +46,10 @@ const DonorRequestPage = async ({ searchParams }) => {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Page Header */}
       <div>
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-slate-100">
           Blood Donation Requests
         </h1>
-        <p className="text-gray-600 mt-2">
+        <p className="text-gray-600 dark:text-slate-400 mt-2">
           Browse active blood donation requests and help save lives.
         </p>
       </div>
@@ -104,13 +104,13 @@ const DonorRequestPage = async ({ searchParams }) => {
               </Pagination.Content>
             </Pagination>
 
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-slate-400">
               Showing {startItem}-{endItem} of {totalItems} results
             </p>
           </div>
         </>
       ) : (
-        <div className="text-center py-16 bg-slate-50 border border-dashed rounded-3xl text-gray-500">
+        <div className="text-center py-16 bg-slate-50 dark:bg-slate-900 border border-dashed dark:border-slate-700 rounded-3xl text-gray-500 dark:text-slate-400">
           No blood donation requests found matching those filters.
         </div>
       )}

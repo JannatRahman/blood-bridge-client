@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation'; // Added to track active link
 import { FaCalendarAlt, FaHome, FaPlus, FaSignOutAlt, FaUsers, FaUserSecret, FaBars, FaTimes } from 'react-icons/fa';
 import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 import { authClient, useSession } from '@/lib/auth-client';
 import { MdDashboard, MdOutlinePublic, MdPublic } from 'react-icons/md';
 
@@ -53,7 +54,7 @@ const DashboardSidebar = () => {
       : donorMenu;
 
   const renderSidebarContent = () => (
-    <div className="h-full flex flex-col bg-[#7D0A0A] backdrop-blur-xl">
+    <div className="h-full flex flex-col bg-[#7D0A0A] dark:bg-[#1e0608] dark:border-r dark:border-slate-800 backdrop-blur-xl">
       {/* Brand / Logo */}
       <div className="px-5 py-4 border-b border-white/5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -126,21 +127,22 @@ const DashboardSidebar = () => {
 
       {/* Bottom Links */}
       <div className="px-3 py-3 border-t border-white/5 space-y-1">
-        <Link href="/" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all duration-150">
+        <ThemeToggle variant="sidebar" showLabel />
+        <Link href="/" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-all duration-150">
           <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
             <FaHome size={13} />
           </span>
-          <h2 className="text-white">Back To Site</h2>
+          <span className="text-xs font-medium text-white">Back To Site</span>
         </Link>
         <Link href={'/login'}>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-red-400 hover:bg-red-500/5 transition-all duration-150 cursor-pointer"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-red-300 hover:bg-red-500/10 transition-all duration-150 cursor-pointer"
           >
             <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
               <FaSignOutAlt size={13} />
             </span>
-            <h2 className="text-white">Sign Out</h2>
+            <span className="text-xs font-medium text-white">Sign Out</span>
           </button></Link>
       </div>
     </div>
@@ -149,14 +151,17 @@ const DashboardSidebar = () => {
   return (
     <>
       {/* 1. MOBILE HEADER BAR */}
-      <div className="md:hidden flex items-center justify-between bg-[#7D0A0A] text-white px-4 py-3 sticky top-0 z-40 shadow-md w-full">
+      <div className="md:hidden flex items-center justify-between bg-[#7D0A0A] dark:bg-[#1e0608] dark:border-b dark:border-slate-800 text-white px-4 py-3 sticky top-0 z-40 shadow-md w-full">
         <div className="flex items-center gap-2">
           <Logo />
-          <h2 className="text-xl font-bold">BloodBridge</h2>
+          <span className="text-xl font-bold text-white">BloodBridge</span>
         </div>
-        <button onClick={() => setIsOpen(true)} className="p-2 focus:outline-none cursor-pointer">
-          <FaBars size={22} />
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle variant="sidebar" />
+          <button onClick={() => setIsOpen(true)} className="p-2 focus:outline-none cursor-pointer" aria-label="Open sidebar menu">
+            <FaBars size={22} />
+          </button>
+        </div>
       </div>
 
       {/* 2. MOBILE OVERLAY + DRAWER PANEL */}

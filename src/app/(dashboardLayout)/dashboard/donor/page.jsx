@@ -44,7 +44,7 @@ const DonorDashboardPage = async () => {
       {recentRequests.length > 0 && (
         <div className="space-y-4 mt-6 md:mt-8">
           {/* Responsive Typography for sub-headings */}
-          <h2 className="text-lg sm:text-xl font-semibold text-gray-800 px-1">
+          <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-slate-100 px-1">
             Recent Donation Requests
           </h2>
           
@@ -52,7 +52,7 @@ const DonorDashboardPage = async () => {
             {/* Responsive table wrapper layout. 
               Ensures the table scrolls horizontally on small screens instead of breaking the entire page layout.
             */}
-            <div className="w-full overflow-x-auto rounded-xl border border-gray-100 shadow-sm">
+            <div className="w-full overflow-x-auto rounded-xl border border-gray-100 dark:border-slate-800 shadow-sm">
               <RequestTable request={recentRequests} />
             </div>
           </Suspense>

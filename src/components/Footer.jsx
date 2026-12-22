@@ -13,7 +13,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-white/10 relative overflow-hidden mt-auto font-sans text-white bg-gradient-to-b from-[#610808] via-[#4A0707] to-[#2D0404]">
+    <footer className="w-full border-t border-white/10 relative overflow-hidden mt-auto font-sans text-white bg-gradient-to-b from-[#610808] via-[#4A0707] to-[#2D0404] dark:from-[#260507] dark:via-[#160305] dark:to-[#070204] dark:border-slate-800">
       {/* Decorative Glow Elements */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />

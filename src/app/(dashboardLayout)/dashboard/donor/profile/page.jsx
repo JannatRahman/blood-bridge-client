@@ -155,10 +155,10 @@ const DonorProfile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-12">
-      <div className="h-44 bg-gradient-to-r from-rose-100 via-green-50 to-rose-200 relative w-full mb-16">
+    <div className="min-h-screen bg-slate-50/60 dark:bg-transparent pb-12">
+      <div className="h-44 bg-gradient-to-r from-rose-100 via-green-50 to-rose-200 dark:from-rose-950/60 dark:via-slate-900 dark:to-rose-950/40 relative w-full mb-16 rounded-t-2xl">
         <div className="absolute -bottom-12 left-6 md:left-12 flex items-end gap-4">
-          <div className="w-24 h-24 rounded-full border-4 border-white overflow-hidden bg-gray-200 shadow-sm relative">
+          <div className="w-24 h-24 rounded-full border-4 border-white dark:border-slate-950 overflow-hidden bg-gray-200 dark:bg-slate-800 shadow-sm relative">
             <Image
               src={session?.user?.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200"}
               fill
@@ -169,9 +169,9 @@ const DonorProfile = () => {
           </div>
           <div className="mb-2">
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-gray-800">{formValues.fullName || "User Profile"}</h1>
+              <h1 className="text-2xl font-bold text-gray-800 dark:text-slate-100">{formValues.fullName || "User Profile"}</h1>
             </div>
-            <p className="text-xs text-gray-500 mt-1">Account Established</p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">Account Established</p>
           </div>
         </div>
 
@@ -180,7 +180,7 @@ const DonorProfile = () => {
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="px-4 py-2 bg-white cursor-pointer hover:bg-red-700 hover:text-white text-gray-700 text-sm font-medium rounded-lg border border-gray-200 shadow-sm transition-all flex items-center gap-2"
+              className="px-4 py-2 bg-white dark:bg-slate-800 cursor-pointer hover:bg-red-700 dark:hover:bg-red-700 hover:text-white text-gray-700 dark:text-slate-200 text-sm font-medium rounded-lg border border-gray-200 dark:border-slate-700 shadow-sm transition-all flex items-center gap-2"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
@@ -192,14 +192,14 @@ const DonorProfile = () => {
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="px-4 py-2 bg-red-700 text-white cursor-pointer text-sm font-medium rounded-lg border border-gray-200 transition-all"
+                className="px-4 py-2 bg-red-700 text-white cursor-pointer text-sm font-medium rounded-lg border border-gray-200 dark:border-red-600 transition-all"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 onClick={handleSubmit(onSubmit)}
-                className="px-4 py-2 bg-white cursor-pointer hover:bg-rose-100 text-black text-sm font-medium rounded-lg shadow-sm transition-all"
+                className="px-4 py-2 bg-white dark:bg-slate-800 cursor-pointer hover:bg-rose-100 dark:hover:bg-slate-700 text-black dark:text-slate-100 text-sm font-medium rounded-lg shadow-sm border border-transparent dark:border-slate-700 transition-all"
               >
                 Save Changes
               </button>
@@ -210,48 +210,48 @@ const DonorProfile = () => {
 
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         <form onSubmit={handleSubmit(onSubmit)}>
-          <Card className="p-6 md:p-8 bg-white border border-gray-100 shadow-sm rounded-2xl flex flex-col gap-8">
+          <Card className="p-6 md:p-8 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm rounded-2xl flex flex-col gap-8">
             <div>
-              <h2 className="text-lg font-bold text-gray-800">Profile Details</h2>
-              <p className="text-xs text-gray-400 mt-0.5">Manage your structural information and local records parameters.</p>
+              <h2 className="text-lg font-bold text-gray-800 dark:text-slate-100">Profile Details</h2>
+              <p className="text-xs text-gray-400 dark:text-slate-400 mt-0.5">Manage your structural information and local records parameters.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-y-6 gap-x-8">
               {/* Full Name field */}
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-gray-400">Full Name</label>
+                <label className="text-xs font-medium text-gray-400 dark:text-slate-400">Full Name</label>
                 {isEditing ? (
                   <input
                     type="text"
                     {...register("fullName", { required: "Name is required" })}
-                    className="w-full h-11 border border-gray-200 rounded-xl px-3 text-sm focus:outline-emerald-500"
+                    className="w-full h-11 border border-gray-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 rounded-xl px-3 text-sm focus:outline-emerald-500"
                   />
                 ) : (
-                  <span className="text-sm font-semibold text-gray-700 h-11 flex items-center">{formValues.fullName || "—"}</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-slate-200 h-11 flex items-center">{formValues.fullName || "—"}</span>
                 )}
                 {errors.fullName && <p className="text-xs text-red-500 mt-0.5">{errors.fullName.message}</p>}
               </div>
 
               {/* Email Address Field */}
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-gray-400">Email</label>
+                <label className="text-xs font-medium text-gray-400 dark:text-slate-400">Email</label>
                 <div className="h-11 flex items-center gap-2">
-                  <span className="text-sm font-semibold text-gray-700">{formValues.email || "—"}</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-slate-200">{formValues.email || "—"}</span>
                 </div>
               </div>
 
               {/* Phone Number Field */}
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-gray-400">Number</label>
+                <label className="text-xs font-medium text-gray-400 dark:text-slate-400">Number</label>
                 {isEditing ? (
                   <input
                     type="text"
                     {...register("phoneNumber", { required: "Phone number is required" })}
-                    className="w-full h-11 border border-gray-200 rounded-xl px-3 text-sm focus:outline-emerald-500"
+                    className="w-full h-11 border border-gray-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 rounded-xl px-3 text-sm focus:outline-emerald-500"
                   />
                 ) : (
                   <div className="h-11 flex items-center gap-2">
-                    <span className="text-sm font-semibold text-gray-700">{formValues.phoneNumber || "—"}</span>
+                    <span className="text-sm font-semibold text-gray-700 dark:text-slate-200">{formValues.phoneNumber || "—"}</span>
                   </div>
                 )}
                 {errors.phoneNumber && <p className="text-xs text-red-500 mt-0.5">{errors.phoneNumber.message}</p>}
@@ -259,7 +259,7 @@ const DonorProfile = () => {
 
               {/* District Select Input Node */}
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-gray-400">District</label>
+                <label className="text-xs font-medium text-gray-400 dark:text-slate-400">District</label>
                 {isEditing ? (
                   <Select
                     aria-label="District"
@@ -275,8 +275,8 @@ const DonorProfile = () => {
                       setValue('upazila', '', { shouldValidate: true });
                     }}
                   >
-                    <Select.Trigger className="h-11 border border-gray-200 rounded-xl px-3 flex items-center gap-2 bg-white w-full text-left text-sm">
-                      <MapPin className="text-gray-400 w-4 h-4" />
+                    <Select.Trigger className="h-11 border border-gray-200 dark:border-slate-700 rounded-xl px-3 flex items-center gap-2 bg-white dark:bg-slate-800 dark:text-slate-100 w-full text-left text-sm">
+                      <MapPin className="text-gray-400 dark:text-slate-500 w-4 h-4" />
                       <Select.Value />
                     </Select.Trigger>
                     <Select.Popover>
@@ -290,7 +290,7 @@ const DonorProfile = () => {
                     </Select.Popover>
                   </Select>
                 ) : (
-                  <span className="text-sm font-semibold text-gray-700 h-11 flex items-center">{formValues.district || "—"}</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-slate-200 h-11 flex items-center">{formValues.district || "—"}</span>
                 )}
                 <input type="hidden" {...register("districtId", { required: 'District is required' })} />
                 {errors.districtId && <p className="text-xs text-red-500 mt-0.5">{errors.districtId.message}</p>}
@@ -298,7 +298,7 @@ const DonorProfile = () => {
 
               {/* Dependent Upazila Input Select Node */}
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-gray-400">Upazila / City</label>
+                <label className="text-xs font-medium text-gray-400 dark:text-slate-400">Upazila / City</label>
                 {isEditing ? (
                   <Select
                     aria-label="Upazila"
@@ -314,9 +314,9 @@ const DonorProfile = () => {
                     }}
                   >
                     <Select.Trigger
-                      className={`h-11 border border-gray-200 rounded-xl px-3 flex items-center gap-2 bg-white w-full text-left text-sm ${!watchDistrict ? 'opacity-50 cursor-not-allowed bg-gray-50' : ''}`}
+                      className={`h-11 border border-gray-200 dark:border-slate-700 rounded-xl px-3 flex items-center gap-2 bg-white dark:bg-slate-800 dark:text-slate-100 w-full text-left text-sm ${!watchDistrict ? 'opacity-50 cursor-not-allowed bg-gray-50 dark:bg-slate-800/50' : ''}`}
                     >
-                      <MapPin className="text-gray-400 w-4 h-4" />
+                      <MapPin className="text-gray-400 dark:text-slate-500 w-4 h-4" />
                       <Select.Value />
                     </Select.Trigger>
                     <Select.Popover>
@@ -336,7 +336,7 @@ const DonorProfile = () => {
                     </Select.Popover>
                   </Select>
                 ) : (
-                  <span className="text-sm font-semibold text-gray-700 h-11 flex items-center">{formValues.upazila || "—"}</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-slate-200 h-11 flex items-center">{formValues.upazila || "—"}</span>
                 )}
                 <input type="hidden" {...register("upazilaId", { required: 'Upazila is required' })} />
                 {errors.upazilaId && <p className="text-xs text-red-500 mt-0.5">{errors.upazilaId.message}</p>}
@@ -344,20 +344,20 @@ const DonorProfile = () => {
 
               {/* User Account Role Type Field */}
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-gray-400">Account Type</label>
+                <label className="text-xs font-medium text-gray-400 dark:text-slate-400">Account Type</label>
                 <div className="h-11 flex items-center">
-                  <span className="text-sm font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">
+                  <span className="text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-1 rounded-lg">
                     {formValues.role}
                   </span>
                 </div>
               </div>
             </div>
 
-            <hr className="border-gray-100" />
+            <hr className="border-gray-100 dark:border-slate-800" />
 
             {/* Blood Group Grid UI Section */}
             <div className="flex flex-col gap-3">
-              <span className="text-sm font-bold text-gray-700">Blood Group Selection</span>
+              <span className="text-sm font-bold text-gray-700 dark:text-slate-200">Blood Group Selection</span>
               {isEditing ? (
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                   {BLOOD_GROUPS.map((group) => {
@@ -370,7 +370,7 @@ const DonorProfile = () => {
                         className={`h-11 rounded-xl font-bold border text-sm transition-all flex items-center justify-center
                           ${isSelected
                             ? 'border-red-700 bg-red-600 text-white shadow-sm'
-                            : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+                            : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600'
                           }`}
                       >
                         {group}
@@ -380,7 +380,7 @@ const DonorProfile = () => {
                 </div>
               ) : (
                 <div className="flex">
-                  <span className="h-11 px-6 bg-red-50 text-red-600 font-extrabold text-base rounded-xl flex items-center justify-center border border-red-100 shadow-sm">
+                  <span className="h-11 px-6 bg-red-50 dark:bg-rose-950/60 text-red-600 dark:text-rose-300 font-extrabold text-base rounded-xl flex items-center justify-center border border-red-100 dark:border-rose-800/50 shadow-sm">
                     {formValues.bloodGroup || "Not Provided"}
                   </span>
                 </div>

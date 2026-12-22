@@ -16,7 +16,7 @@ const DetailsPage = async ({ params }) => {
   const donation = await fetchDonation(id);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-4">
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 py-10 px-4">
       <CardDetailsPage donation={donation} />
     </div>
   );

@@ -159,7 +159,7 @@ const DonorCreateRequestPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] p-4 md:p-8 selection:bg-red-100 selection:text-red-900">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-transparent p-4 md:p-8 selection:bg-red-100 selection:text-red-900 dark:selection:bg-rose-900 dark:selection:text-rose-100">
       <div className="max-w-4xl mx-auto">
         <DashboardHeading 
           title="Create Blood Request" 
@@ -171,26 +171,26 @@ const DonorCreateRequestPage = () => {
           initial="hidden"
           animate="visible"
         >
-          <Card className="mt-8 p-6 md:p-10 bg-white border border-slate-100 shadow-[0_4px_30px_rgba(0,0,0,0.03)] rounded-3xl">
+          <Card className="mt-8 p-6 md:p-10 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-[0_4px_30px_rgba(0,0,0,0.03)] rounded-3xl">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
 
               {/* SECTION 1: REQUESTER AUTH DATA */}
               <motion.div 
                 variants={itemVariants}
-                className="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-5 md:p-6"
+                className="bg-gradient-to-br from-slate-50 to-slate-100/50 dark:from-slate-800/80 dark:to-slate-800/40 border border-slate-200/60 dark:border-slate-700 rounded-2xl p-5 md:p-6"
               >
                 <div className="flex justify-between items-start mb-5">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 tracking-wide">Your Account Details</h3>
-                    <p className="text-xs text-slate-500 mt-1">Auto-filled from secure active login. Profile fields are read-only.</p>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 tracking-wide">Your Account Details</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Auto-filled from secure active login. Profile fields are read-only.</p>
                   </div>
-                  <span className="text-[10px] bg-slate-200/70 text-slate-700 font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  <span className="text-[10px] bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
                     Auto-filled
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">Requester Name</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Requester Name</span>
                     <Input
                       readOnly
                       value={watch('requesterName')}
@@ -198,13 +198,13 @@ const DonorCreateRequestPage = () => {
                       startContent={<Person className="text-slate-400 w-4 h-4 mr-1" />}
                       className="w-full"
                       classNames={{
-                        inputWrapper: "h-12 border border-slate-200 bg-slate-50/50 cursor-not-allowed text-slate-600 shadow-none rounded-xl"
+                        inputWrapper: "h-12 border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/60 cursor-not-allowed text-slate-600 dark:text-slate-300 shadow-none rounded-xl"
                       }}
                     />
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">Requester Email</span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Requester Email</span>
                     <Input
                       readOnly
                       value={watch('requesterEmail')}
@@ -212,7 +212,7 @@ const DonorCreateRequestPage = () => {
                       startContent={<Envelope className="text-slate-400 w-4 h-4 mr-1" />}
                       className="w-full"
                       classNames={{
-                        inputWrapper: "h-12 border border-slate-200 bg-slate-50/50 cursor-not-allowed text-slate-600 shadow-none rounded-xl"
+                        inputWrapper: "h-12 border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/60 cursor-not-allowed text-slate-600 dark:text-slate-300 shadow-none rounded-xl"
                       }}
                     />
                   </div>
@@ -221,15 +221,15 @@ const DonorCreateRequestPage = () => {
 
               {/* SECTION 2: EDITABLE FORM CORE */}
               <motion.div variants={itemVariants} className="space-y-6">
-                <div className="border-b border-slate-100 pb-4">
-                  <h2 className="text-lg font-bold text-slate-800">Donation Request Details</h2>
+                <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+                  <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">Donation Request Details</h2>
                   <p className="text-xs text-slate-400 mt-1">All matching available records will be paired with active surrounding donors.</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
                   {/* Recipient Name */}
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                       Recipient Name <span className="text-red-500">*</span>
                     </span>
                     <Controller
@@ -245,7 +245,7 @@ const DonorCreateRequestPage = () => {
                           isInvalid={!!errors.recipientName}
                           errorMessage={errors.recipientName?.message}
                           classNames={{
-                            inputWrapper: "h-12 border border-slate-200 focus-within:border-slate-400 bg-white shadow-none rounded-xl transition-all text-sm"
+                            inputWrapper: "h-12 border border-slate-200 dark:border-slate-700 focus-within:border-slate-400 dark:focus-within:border-rose-500 bg-white dark:bg-slate-800 shadow-none rounded-xl transition-all text-sm"
                           }}
                         />
                       )}
@@ -254,7 +254,7 @@ const DonorCreateRequestPage = () => {
 
                   {/* Hospital Name */}
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                       Hospital Name <span className="text-red-500">*</span>
                     </span>
                     <Input
@@ -265,14 +265,14 @@ const DonorCreateRequestPage = () => {
                       isInvalid={!!errors.hospitalName}
                       errorMessage={errors.hospitalName?.message}
                       classNames={{
-                        inputWrapper: "h-12 border border-slate-200 focus-within:border-slate-400 bg-white shadow-none rounded-xl transition-all text-sm"
+                        inputWrapper: "h-12 border border-slate-200 dark:border-slate-700 focus-within:border-slate-400 dark:focus-within:border-rose-500 bg-white dark:bg-slate-800 shadow-none rounded-xl transition-all text-sm"
                       }}
                     />
                   </div>
 
                   {/* Recipient District */}
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                       Recipient District <span className="text-red-500">*</span>
                     </span>
                     <Select
@@ -291,7 +291,7 @@ const DonorCreateRequestPage = () => {
                         setValue('recipientUpazila', '');
                       }}
                     >
-                      <Select.Trigger className="h-12 border border-slate-200 focus-within:border-slate-400 rounded-xl px-4 flex items-center gap-2 bg-white w-full text-left text-sm transition-all shadow-none">
+                      <Select.Trigger className="h-12 border border-slate-200 dark:border-slate-700 focus-within:border-slate-400 rounded-xl px-4 flex items-center gap-2 bg-white dark:bg-slate-800 dark:text-slate-100 w-full text-left text-sm transition-all shadow-none">
                         <MapPin className="text-slate-400 w-4 h-4 mr-1" />
                         <Select.Value />
                       </Select.Trigger>
@@ -310,7 +310,7 @@ const DonorCreateRequestPage = () => {
 
                   {/* Recipient Upazila */}
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                       Recipient Upazila <span className="text-red-500">*</span>
                     </span>
                     <Select
@@ -329,7 +329,7 @@ const DonorCreateRequestPage = () => {
                       }}
                     >
                       <Select.Trigger
-                        className={`h-12 border border-slate-200 rounded-xl px-4 flex items-center gap-2 bg-white w-full text-left text-sm transition-all shadow-none ${!watchDistrict ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''}`}
+                        className={`h-12 border border-slate-200 dark:border-slate-700 rounded-xl px-4 flex items-center gap-2 bg-white dark:bg-slate-800 dark:text-slate-100 w-full text-left text-sm transition-all shadow-none ${!watchDistrict ? 'opacity-60 cursor-not-allowed bg-slate-50 dark:bg-slate-800/50' : ''}`}
                       >
                         <MapPin className="text-slate-400 w-4 h-4 mr-1" />
                         <Select.Value />
@@ -355,7 +355,7 @@ const DonorCreateRequestPage = () => {
 
                   {/* Full Address Details Line */}
                   <div className="flex flex-col gap-1.5 md:col-span-2">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                       Full Address Line <span className="text-red-500">*</span>
                     </span>
                     <Input
@@ -366,14 +366,14 @@ const DonorCreateRequestPage = () => {
                       isInvalid={!!errors.fullAddress}
                       errorMessage={errors.fullAddress?.message}
                       classNames={{
-                        inputWrapper: "h-12 border border-slate-200 focus-within:border-slate-400 bg-white shadow-none rounded-xl text-sm"
+                        inputWrapper: "h-12 border border-slate-200 dark:border-slate-700 focus-within:border-slate-400 dark:focus-within:border-rose-500 bg-white dark:bg-slate-800 shadow-none rounded-xl text-sm"
                       }}
                     />
                   </div>
 
                   {/* Donation Date */}
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                       Donation Date <span className="text-red-500">*</span>
                     </span>
                     <Input
@@ -383,14 +383,14 @@ const DonorCreateRequestPage = () => {
                       isInvalid={!!errors.donationDate}
                       errorMessage={errors.donationDate?.message}
                       classNames={{
-                        inputWrapper: "h-12 border border-slate-200 focus-within:border-slate-400 bg-white shadow-none rounded-xl text-sm"
+                        inputWrapper: "h-12 border border-slate-200 dark:border-slate-700 focus-within:border-slate-400 dark:focus-within:border-rose-500 bg-white dark:bg-slate-800 shadow-none rounded-xl text-sm"
                       }}
                     />
                   </div>
 
                   {/* Donation Time */}
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                       Donation Time <span className="text-red-500">*</span>
                     </span>
                     <Input
@@ -400,18 +400,18 @@ const DonorCreateRequestPage = () => {
                       isInvalid={!!errors.donationTime}
                       errorMessage={errors.donationTime?.message}
                       classNames={{
-                        inputWrapper: "h-12 border border-slate-200 focus-within:border-slate-400 bg-white shadow-none rounded-xl text-sm"
+                        inputWrapper: "h-12 border border-slate-200 dark:border-slate-700 focus-within:border-slate-400 dark:focus-within:border-rose-500 bg-white dark:bg-slate-800 shadow-none rounded-xl text-sm"
                       }}
                     />
                   </div>
                 </div>
               </motion.div>
 
-              <hr className="border-slate-100 my-2" />
+              <hr className="border-slate-100 dark:border-slate-800 my-2" />
 
               {/* Blood Group Grid Selection Buttons */}
               <motion.div variants={itemVariants} className="flex flex-col gap-3">
-                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                   Required Blood Group <span className="text-red-500">*</span>
                 </span>
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
@@ -427,7 +427,7 @@ const DonorCreateRequestPage = () => {
                         className={`h-12 rounded-xl font-bold border text-sm transition-all flex items-center justify-center shadow-none
                           ${isSelected
                             ? 'border-red-600 bg-gradient-to-br from-red-600 to-[#7D0A0A] text-white shadow-md shadow-red-900/10'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/50'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700'
                           }`}
                       >
                         {group}
@@ -441,7 +441,7 @@ const DonorCreateRequestPage = () => {
 
               {/* Request Message Detailed Text Block Area Field */}
               <motion.div variants={itemVariants} className="w-full flex flex-col gap-1.5">
-                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1">
                   Request Message (Detailed Reason) <span className="text-red-500">*</span>
                 </span>
                 <Controller
@@ -462,7 +462,7 @@ const DonorCreateRequestPage = () => {
                       isInvalid={!!errors.requestMessage}
                       errorMessage={errors.requestMessage?.message}
                       classNames={{
-                        inputWrapper: "border border-slate-200 focus-within:border-slate-400 bg-white shadow-none rounded-xl text-sm p-4"
+                        inputWrapper: "border border-slate-200 dark:border-slate-700 focus-within:border-slate-400 dark:focus-within:border-rose-500 bg-white dark:bg-slate-800 shadow-none rounded-xl text-sm p-4"
                       }}
                     />
                   )}

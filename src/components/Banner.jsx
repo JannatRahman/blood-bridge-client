@@ -124,7 +124,7 @@ export default function Banner() {
         >
           {/* Badge */}
           <motion.div variants={itemVariants} className="mb-6 inline-flex items-center gap-2 rounded-full backdrop-blur-xl px-4 py-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-600 mb-3 border border-red-100 animate-pulse">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-600 mb-3 border border-red-100 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800/50 animate-pulse">
               <span className="w-2 h-2 rounded-full bg-red-500"></span>
               Trusted by thousands of donors
             </span>
@@ -185,15 +185,15 @@ export default function Banner() {
             <motion.div 
               variants={statCardVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="rounded-3xl bg-white p-6 text-center shadow-2xl cursor-default select-none"
+              className="rounded-3xl bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-6 text-center shadow-2xl cursor-default select-none"
             >
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-rose-500/15 dark:text-rose-400">
                 <FiUsers size={24} />
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 truncate">
+              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
                 {totalDonors > 0 ? `${totalDonors}+` : "0"}
               </h3>
-              <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 font-bold">
+              <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold">
                 Active Donors
               </p>
             </motion.div>
@@ -202,18 +202,18 @@ export default function Banner() {
             <motion.div 
               variants={statCardVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="rounded-3xl bg-white p-6 text-center shadow-2xl cursor-default select-none"
+              className="rounded-3xl bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-6 text-center shadow-2xl cursor-default select-none"
             >
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-rose-500/15 dark:text-rose-400">
                 <BiDollar size={24} />
               </div>
-              <h3 className="text-3xl font-black text-gray-900 break-words">
+              <h3 className="text-3xl font-black text-gray-900 dark:text-slate-100 break-words">
                 $
                 {totalFunding.toLocaleString(undefined, {
                   maximumFractionDigits: 0,
                 })}
               </h3>
-              <p className="mt-2 text-xs uppercase tracking-[3px] text-gray-500 font-bold">
+              <p className="mt-2 text-xs uppercase tracking-[3px] text-gray-500 dark:text-slate-400 font-bold">
                 Total Funding
               </p>
             </motion.div>
@@ -222,15 +222,15 @@ export default function Banner() {
             <motion.div 
               variants={statCardVariants}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="rounded-3xl bg-white p-6 text-center shadow-2xl sm:col-span-2 lg:col-span-1 cursor-default select-none"
+              className="rounded-3xl bg-white dark:bg-slate-900 dark:border dark:border-slate-800 p-6 text-center shadow-2xl sm:col-span-2 lg:col-span-1 cursor-default select-none"
             >
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-rose-500/15 dark:text-rose-400">
                 <FiHeart size={24} />
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 truncate">
+              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
                 {totalRequests > 0 ? `${totalRequests}+` : "0"}
               </h3>
-              <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 font-bold">
+              <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold">
                 Total Requests
               </p>
             </motion.div>

@@ -76,18 +76,18 @@ const RequestTable = ({ request = [], onUpdateStatus }) => {
       {/* Filter Dropdown Area */}
       <div className="flex justify-end items-center mb-4">
         <div className="relative inline-block text-left">
-          <div className="flex items-center gap-2 border border-slate-200 bg-white rounded-xl px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-gray-50 cursor-pointer">
+          <div className="flex items-center gap-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-sm hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
             <FaFilter className="text-slate-400 text-xs" />
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="bg-transparent border-none outline-none cursor-pointer text-slate-800 font-semibold"
+              className="bg-transparent border-none outline-none cursor-pointer text-slate-800 dark:text-slate-100 font-semibold"
             >
-              <option value="All Status">All Status</option>
-              <option value="Pending">Pending</option>
-              <option value="Inprogress">In Progress</option>
-              <option value="Done">Done</option>
-              <option value="Cancelled">Cancelled</option>
+              <option value="All Status" className="dark:bg-slate-900">All Status</option>
+              <option value="Pending" className="dark:bg-slate-900">Pending</option>
+              <option value="Inprogress" className="dark:bg-slate-900">In Progress</option>
+              <option value="Done" className="dark:bg-slate-900">Done</option>
+              <option value="Cancelled" className="dark:bg-slate-900">Cancelled</option>
             </select>
           </div>
         </div>
@@ -95,37 +95,37 @@ const RequestTable = ({ request = [], onUpdateStatus }) => {
 
       {/* Table Section */}
       <div className="mt-2">
-        <Card className="border border-white bg-red-800 backdrop-blur-xl shadow-2xl p-6 ">
+        <Card className="border border-white dark:border-slate-800 bg-red-800 dark:bg-slate-900 backdrop-blur-xl shadow-2xl p-6 ">
           <div className="p-0 overflow-x-auto">
             <Table aria-label="My Blood Requests">
               <TableContent>
-                <TableHeader className="bg-white border-b rounded-t-xl">
-                  <TableColumn className="py-4 px-6 text-black font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 bg-red-100" isRowHeader>Recipient</TableColumn>
-                  <TableColumn className="py-4 px-6 text-black font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 bg-red-100">Location</TableColumn>
-                  <TableColumn className="py-4 px-6 text-black font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 bg-red-100">DATE</TableColumn>
-                  <TableColumn className="py-4 px-6 text-black font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 bg-red-100">Need</TableColumn>
-                  <TableColumn className="py-4 px-6 text-black font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 bg-red-100">STATUS</TableColumn>
-                  <TableColumn className="py-4 px-6 text-black font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 bg-red-100">ACTIONS</TableColumn>
+                <TableHeader className="bg-white dark:bg-slate-800 border-b dark:border-slate-700 rounded-t-xl">
+                  <TableColumn className="py-4 px-6 text-black dark:text-slate-200 font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 dark:border-slate-700 bg-red-100 dark:bg-slate-800" isRowHeader>Recipient</TableColumn>
+                  <TableColumn className="py-4 px-6 text-black dark:text-slate-200 font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 dark:border-slate-700 bg-red-100 dark:bg-slate-800">Location</TableColumn>
+                  <TableColumn className="py-4 px-6 text-black dark:text-slate-200 font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 dark:border-slate-700 bg-red-100 dark:bg-slate-800">DATE</TableColumn>
+                  <TableColumn className="py-4 px-6 text-black dark:text-slate-200 font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 dark:border-slate-700 bg-red-100 dark:bg-slate-800">Need</TableColumn>
+                  <TableColumn className="py-4 px-6 text-black dark:text-slate-200 font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 dark:border-slate-700 bg-red-100 dark:bg-slate-800">STATUS</TableColumn>
+                  <TableColumn className="py-4 px-6 text-black dark:text-slate-200 font-extrabold uppercase text-[11px] tracking-wider border-b border-white/5 dark:border-slate-700 bg-red-100 dark:bg-slate-800">ACTIONS</TableColumn>
                 </TableHeader>
-                <TableBody emptyContent={<p className="text-white py-10 text-center font-medium">No donation requests match this filter.</p>}>
+                <TableBody emptyContent={<p className="text-white dark:text-slate-400 py-10 text-center font-medium">No donation requests match this filter.</p>}>
                   {filteredRequests?.map((req) => {
                     const status = (req.status || "inprogress").toLowerCase();
 
                     return (
-                      <TableRow key={req._id} className="border-b border-white/5 hover:bg-white/5 transition-colors duration-150 last:border-b-0">
+                      <TableRow key={req._id} className="border-b border-white/5 dark:border-slate-800 hover:bg-white/5 dark:hover:bg-slate-800/60 transition-colors duration-150 last:border-b-0">
                         {/* Recipient Column */}
-                        <TableCell className="py-4 px-6 align-middle font-bold text-black">
+                        <TableCell className="py-4 px-6 align-middle font-bold text-black dark:text-slate-100">
                           <span className="line-clamp-1 truncate max-w-[150px]">{req.recipientName}</span>
                         </TableCell>
 
                         {/* Location Column */}
-                        <TableCell className="py-4 px-6 align-middle text-black font-medium">{req.recipientDistrict}</TableCell>
+                        <TableCell className="py-4 px-6 align-middle text-black dark:text-slate-300 font-medium">{req.recipientDistrict}</TableCell>
 
                         {/* Date Column */}
-                        <TableCell className="py-4 px-6 align-middle text-black font-medium">{req.donationDate}</TableCell>
+                        <TableCell className="py-4 px-6 align-middle text-black dark:text-slate-300 font-medium">{req.donationDate}</TableCell>
 
                         {/* Blood Group Column */}
-                        <TableCell className="py-4 px-6 align-middle text-black font-medium">{req.bloodGroup}</TableCell>
+                        <TableCell className="py-4 px-6 align-middle text-black dark:text-rose-300 font-medium">{req.bloodGroup}</TableCell>
 
                         {/* Status Column + Conditional Donor Info Card */}
                         <TableCell className="py-4 px-6 align-middle">
