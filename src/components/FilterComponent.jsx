@@ -187,7 +187,7 @@ export default function FilterComponent() {
           <div className="flex items-center gap-2.5 w-full mt-2 md:mt-0">
             <Button
               onClick={handleApplyFilters}
-              className="flex-grow bg-[#7D0A0A] hover:bg-red-800 text-white font-semibold h-10 text-sm shadow-md rounded-xl"
+              className="flex-grow bg-[#7D0A0A] hover:bg-red-800 active:scale-[0.98] text-white font-semibold h-10 text-sm shadow-md rounded-xl transition-all duration-200"
               startContent={<FaSlidersH size={13} />}
             >
               Apply Filters
@@ -195,9 +195,10 @@ export default function FilterComponent() {
             <Button
               onClick={handleReset}
               variant="bordered"
-              className="border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 h-10 px-3 min-w-10 w-10 rounded-xl shadow-sm"
+              aria-label="Reset filters"
+              className="group border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95 h-10 px-3 min-w-10 w-10 rounded-xl shadow-sm transition-all duration-200"
             >
-              <FaHistory size={13} />
+              <FaHistory size={13} className="transition-transform duration-300 group-hover:-rotate-45" />
             </Button>
           </div>
 

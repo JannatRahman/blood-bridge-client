@@ -61,6 +61,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     font-family: var(--font-sans);
     color: var(--bb-text);
     background-color: var(--bb-bg);
@@ -80,7 +81,45 @@
   html.theme-ready main,
   html.theme-ready section,
   html.theme-ready footer {
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Refined thin scrollbar matching light/dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(125, 10, 10, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(125, 10, 10, 0.5);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: rgba(244, 63, 94, 0.28);
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(244, 63, 94, 0.5);
+  }
+
+  /* Accessible reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   /* Keyboard Focus & Accessibility */
@@ -299,4 +338,112 @@
 .dark .glass-card {
   background: rgba(15, 23, 42, 0.82);
   border: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+/* Lightweight GPU-friendly entrance & micro-interaction animations */
+@keyframes bb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bb-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bb-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bb-modal-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: bb-fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-up {
+  animation: bb-slide-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scale-in {
+  animation: bb-scale-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth link underline indicator */
+.bb-link-underline {
+  position: relative;
+}
+.bb-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bb-link-underline:hover::after,
+.bb-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Tactile button press polish */
+.bb-interactive {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.bb-interactive:hover {
+  transform: translateY(-1px);
+}
+.bb-interactive:active {
+  transform: scale(0.98);
+}
+
+/* Subtle HeroUI modal & popover polish */
+[data-slot="modal-backdrop"] {
+  animation: bb-modal-backdrop 0.22s ease both;
+}
+[data-slot="modal-dialog"] {
+  animation: bb-scale-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth native form control transitions */
+input,
+select,
+textarea,
+button {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

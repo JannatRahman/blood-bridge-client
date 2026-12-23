@@ -1,5 +1,6 @@
 'use client'
 import DashboardSidebar from '@/components/DashboardSidebar';
+import RouteTransition from '@/components/RouteTransition';
 
 const DashboardLayout = ({ children }) => {
   return (
@@ -10,7 +11,7 @@ const DashboardLayout = ({ children }) => {
 
       {/* FIX: Removed 'mx-auto' on mobile so it doesn't leave gaps, and added flex-1 to occupy remaining space */}
       <div className='px-4 py-6 md:px-6 md:py-10 max-w-5xl w-full md:mx-auto flex-1'>
-        {children}
+        <RouteTransition>{children}</RouteTransition>
       </div>
     </div>
   );

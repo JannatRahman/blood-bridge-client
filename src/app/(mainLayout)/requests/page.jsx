@@ -1,5 +1,6 @@
 import DonationCard from "@/components/DonationCard";
 import FilterComponent from "@/components/FilterComponent";
+import { StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 import { fetchDonationData } from "@/lib/api/create-request/data";
 
 import { Pagination } from "@heroui/react";
@@ -59,11 +60,13 @@ const DonorRequestPage = async ({ searchParams }) => {
       {/* Cards Grid */}
       {donations && donations.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerGrid inView={false} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {donations.map((donation) => (
-              <DonationCard key={donation._id} donation={donation} />
+              <StaggerItem key={donation._id}>
+                <DonationCard donation={donation} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           {/* HeroUI Custom Pagination */}
           <div className="flex flex-col items-center justify-center space-y-2 pt-4">

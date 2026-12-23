@@ -52,7 +52,7 @@ export default function LoginPage() {
       <div className="absolute bottom-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-[#3D0808]/5 dark:bg-red-900/10 blur-3xl pointer-events-none" />
 
       {/* Main Centered Login Card */}
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-gray-100 dark:border-slate-800 p-8 md:p-10 relative z-10">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-gray-100 dark:border-slate-800 p-8 md:p-10 relative z-10 animate-slide-up">
 
         {/* Brand Logo & Name */}
         <div className="flex flex-col items-center justify-center gap-2 mb-6">

@@ -5,6 +5,8 @@ import { Plus, Xmark, Calendar, Person } from '@gravity-ui/icons';
 import PaymentButton from '@/components/PaymentButton';
 // Import your Better Auth client instance
 import { authClient } from "@/lib/auth-client";
+import { motion, AnimatePresence } from "framer-motion";
+import { EASE_SMOOTH } from "@/components/MotionPrimitives";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -146,9 +148,22 @@ export default function FundingPage() {
       </div>
 
       {/* --- DONATION MODAL --- */}
+      <AnimatePresence>
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm transition-opacity">
-          <div className="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 w-full max-w-md rounded-[32px] p-8 shadow-2xl relative text-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 8 }}
+            transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+            className="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 w-full max-w-md rounded-[32px] p-8 shadow-2xl relative text-center"
+          >
 
             <button
               onClick={() => setIsModalOpen(false)}
@@ -204,9 +219,10 @@ export default function FundingPage() {
                 Cancel
               </button>
             </form>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

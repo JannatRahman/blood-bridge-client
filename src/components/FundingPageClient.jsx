@@ -4,6 +4,8 @@ import { useState } from "react";
 // import { loadStripe } from "@stripe/stripe-js";
 // import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { CircleDollar, Calendar, Person, CirclePlus, Xmark, ArrowChevronRight } from "@gravity-ui/icons";
+import { motion, AnimatePresence } from "framer-motion";
+import { AnimatedCounter, EASE_SMOOTH } from "./MotionPrimitives";
 import toast from "react-hot-toast";
 
 export default function FundingPageClient({ initialFunds }) {
@@ -31,13 +33,17 @@ export default function FundingPageClient({ initialFunds }) {
 
       {/* METRICS SUMMARY CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-        <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-2xl shadow-xs">
+        <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-2xl shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
           <p className="text-xs font-bold text-red-500 dark:text-rose-400 uppercase tracking-wider">Total Raised</p>
-          <p className="text-2xl font-black text-gray-900 dark:text-slate-100 mt-1">${totalFunds.toLocaleString()}</p>
+          <p className="text-2xl font-black text-gray-900 dark:text-slate-100 mt-1">
+            <AnimatedCounter value={totalFunds} prefix="$" />
+          </p>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-2xl shadow-xs">
+        <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-5 rounded-2xl shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
           <p className="text-xs font-bold text-red-500 dark:text-rose-400 uppercase tracking-wider">Total Donors</p>
-          <p className="text-2xl font-black text-gray-900 dark:text-slate-100 mt-1">{funds.length}</p>
+          <p className="text-2xl font-black text-gray-900 dark:text-slate-100 mt-1">
+            <AnimatedCounter value={funds.length} />
+          </p>
         </div>
       </div>
 
@@ -80,9 +86,22 @@ export default function FundingPageClient({ initialFunds }) {
       </div>
 
       {/* STRIPE PAYMENT MODAL */}
+      <AnimatePresence>
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-3xl shadow-2xl p-8 relative text-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/70 backdrop-blur-xs"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 8 }}
+            transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+            className="w-full max-w-md bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-3xl shadow-2xl p-8 relative text-center"
+          >
             <button
               onClick={() => setIsModalOpen(false)}
               className="absolute top-5 right-5 text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 transition cursor-pointer"
@@ -99,9 +118,10 @@ export default function FundingPageClient({ initialFunds }) {
               }}
             />
             {/* </Elements> */}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </>
   );
 }

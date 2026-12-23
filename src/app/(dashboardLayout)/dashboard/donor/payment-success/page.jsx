@@ -38,10 +38,10 @@ export default async function PaymentSuccess({ searchParams }) {
 
   return (
     <div className="min-h-screen bg-red-50 dark:bg-transparent flex items-center justify-center px-4">
-      <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-red-100 dark:border-slate-800 p-8 md:p-12 text-center">
+      <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-lg border border-red-100 dark:border-slate-800 p-8 md:p-12 text-center animate-slide-up">
 
         <div className="flex justify-center mb-6">
-          <div className="w-24 h-24 rounded-full bg-red-100 dark:bg-rose-950/60 flex items-center justify-center">
+          <div className="w-24 h-24 rounded-full bg-red-100 dark:bg-rose-950/60 flex items-center justify-center animate-scale-in">
             <CircleCheckFill className="w-14 h-14 text-[#7D0A0A] dark:text-rose-400" />
           </div>
         </div>

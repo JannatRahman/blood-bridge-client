@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import FilterComponent from '@/components/FilterComponent';
+import { ScrollReveal, StaggerGrid, StaggerItem } from '@/components/MotionPrimitives';
 import Link from 'next/link';
 
 const DonorFilter = ({ donors = [], initialParams = {} }) => {
@@ -50,11 +51,11 @@ const DonorFilter = ({ donors = [], initialParams = {} }) => {
 
         {/* --- Dynamic Search Results Display --- */}
         {hasSearched && donorsCount > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <StaggerGrid inView={false} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {donors.map((request) => (
+              <StaggerItem key={request._id} className="flex">
               <div 
-                key={request._id} 
-                className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Card Header */}
@@ -98,21 +99,25 @@ const DonorFilter = ({ donors = [], initialParams = {} }) => {
 
                 {/* Call to Action Button */}
                 <Link href={`/requests/${request._id}`}>
-                <button className="mt-5 w-full bg-red-600 hover:bg-red-700 text-white font-semibold text-sm py-2.5 px-4 rounded-xl shadow-md shadow-red-100 dark:shadow-black/30 transition-colors">
+                <button className="mt-5 w-full bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-semibold text-sm py-2.5 px-4 rounded-xl shadow-md shadow-red-100 dark:shadow-black/30 transition-all duration-200 cursor-pointer">
                  View Details
                 </button>
                 </Link>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         ) : hasSearched && donorsCount === 0 ? (
           /* --- Searched but Empty State --- */
+          <ScrollReveal>
           <div className="mt-8 text-center p-12 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 max-w-md mx-auto">
             <p className="text-gray-500 dark:text-slate-300 font-medium mb-1">No requests found</p>
             <p className="text-xs text-gray-400 dark:text-slate-500">There are currently no matching blood requests for the selected group or location.</p>
           </div>
+          </ScrollReveal>
         ) : (
           /* --- Default Empty State (Before Search) --- */
+          <ScrollReveal>
           <div className="mt-12 border border-dashed border-gray-200 dark:border-slate-700 rounded-2xl p-8 md:p-12 bg-white/50 dark:bg-slate-900/60 text-center backdrop-blur-sm max-w-3xl mx-auto">
             <div className="w-16 h-16 bg-red-50 dark:bg-rose-950/50 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-500 dark:text-rose-400 shadow-inner">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8">
@@ -140,6 +145,7 @@ const DonorFilter = ({ donors = [], initialParams = {} }) => {
               </div>
             </div>
           </div>
+          </ScrollReveal>
         )}
 
       </div>

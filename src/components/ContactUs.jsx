@@ -2,6 +2,8 @@
 import React from 'react';
 import { Card, Button, Input, TextArea, Form, TextField, Label } from '@heroui/react';
 import { FiX, FiPhone, FiSend } from 'react-icons/fi';
+import { ScrollReveal } from './MotionPrimitives';
+import toast from 'react-hot-toast';
 
 export default function ContactUs() {
   return (
@@ -12,8 +14,9 @@ export default function ContactUs() {
       <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-orange-100/50 dark:bg-slate-800/30 blur-[120px] pointer-events-none" />
 
       {/* Main Floating Container */}
+      <ScrollReveal className="w-full max-w-5xl">
       <Card 
-        className="w-full max-w-5xl min-h-[650px] bg-white/70 dark:bg-slate-900/85 backdrop-blur-xl border border-white/40 dark:border-slate-800 shadow-[0_24px_70px_rgba(0,0,0,0.07)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.45)] rounded-[32px] overflow-hidden"
+        className="w-full min-h-[650px] bg-white/70 dark:bg-slate-900/85 backdrop-blur-xl border border-white/40 dark:border-slate-800 shadow-[0_24px_70px_rgba(0,0,0,0.07)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.45)] rounded-[32px] overflow-hidden"
       >
         {/* Compound API Architecture layout container */}
         <Card.Content className="p-0 grid grid-cols-1 lg:grid-cols-12">
@@ -59,7 +62,14 @@ export default function ContactUs() {
             </div>
 
             {/* Premium Capsule Form */}
-            <Form onSubmit={(e) => e.preventDefault()} className="space-y-5">
+            <Form
+              onSubmit={(e) => {
+                e.preventDefault();
+                toast.success("Message received! Our team will reach out shortly.");
+                e.currentTarget.reset();
+              }}
+              className="space-y-5"
+            >
               
               {/* Name Field */}
               <TextField className="w-full flex flex-col">
@@ -99,7 +109,7 @@ export default function ContactUs() {
                   type="submit"
                   size="lg"
                   radius="lg"
-                  className="w-full sm:w-auto bg-neutral-950 hover:bg-neutral-800 dark:bg-[#7D0A0A] dark:hover:bg-red-700 text-white font-medium px-8 h-11 transition-all duration-300 shadow-md shadow-neutral-950/10 tracking-wide text-xs"
+                  className="w-full sm:w-auto bg-neutral-950 hover:bg-neutral-800 dark:bg-[#7D0A0A] dark:hover:bg-red-700 text-white font-medium px-8 h-11 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-md shadow-neutral-950/10 tracking-wide text-xs"
                   endContent={<FiSend size={12} className="opacity-80" />}
                 >
                   Send Message
@@ -111,6 +121,7 @@ export default function ContactUs() {
           </div>
         </Card.Content>
       </Card>
+      </ScrollReveal>
     </section>
   );
 }

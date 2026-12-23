@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useCallback, useSyncExternalStore } from "react";
+import { MotionConfig } from "framer-motion";
 
 const STORAGE_KEY = "theme";
 const listeners = new Set();
@@ -87,9 +88,11 @@ export function ThemeProvider({ children }) {
   }, [setTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, mounted, setTheme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <ThemeContext.Provider value={{ theme, mounted, setTheme, toggleTheme }}>
+        {children}
+      </ThemeContext.Provider>
+    </MotionConfig>
   );
 }
 

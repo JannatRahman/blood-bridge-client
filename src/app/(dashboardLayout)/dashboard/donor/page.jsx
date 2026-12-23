@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { myRequest } from '@/lib/api/create-request/data';
 import { auth } from '@/lib/auth';
 import DashboardHeading from '@/components/DashboardHeading';
+import { ScrollReveal } from '@/components/MotionPrimitives';
 import RequestTable from './my-request/RequestTable';
 
 export const metadata = {
@@ -42,7 +43,7 @@ const DonorDashboardPage = async () => {
 
       {/* 3. Conditional Rendering: Only show if the donor has requests */}
       {recentRequests.length > 0 && (
-        <div className="space-y-4 mt-6 md:mt-8">
+        <ScrollReveal className="space-y-4 mt-6 md:mt-8">
           {/* Responsive Typography for sub-headings */}
           <h2 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-slate-100 px-1">
             Recent Donation Requests
@@ -56,19 +57,19 @@ const DonorDashboardPage = async () => {
               <RequestTable request={recentRequests} />
             </div>
           </Suspense>
-        </div>
+        </ScrollReveal>
       )}
 
       {/* Centered actions container built for thumb-reachability on mobile devices */}
-      <div className="pt-6 pb-10 flex justify-center items-center">
+      <ScrollReveal delay={0.08} className="pt-6 pb-10 flex justify-center items-center">
         <Link href="/requests" className="w-full sm:w-auto">
           <Button 
-            className="w-full sm:w-auto bg-red-800 text-white font-medium px-8 py-6 rounded-xl transition-transform active:scale-98 shadow-md"
+            className="w-full sm:w-auto bg-red-800 hover:bg-red-700 text-white font-medium px-8 py-6 rounded-xl transition-all hover:-translate-y-0.5 active:scale-98 shadow-md"
           >
             View All Requests
           </Button>
         </Link>
-      </div>
+      </ScrollReveal>
     </div>
   );
 };

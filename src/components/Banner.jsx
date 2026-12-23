@@ -10,6 +10,7 @@ import { motion } from 'framer-motion';
 
 // Import your custom request fetch utility just like in your Admin Dashboard
 import { fetchDonationData } from "@/lib/api/create-request/data";
+import { AnimatedCounter } from "./MotionPrimitives";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:5000';
 
@@ -191,7 +192,7 @@ export default function Banner() {
                 <FiUsers size={24} />
               </div>
               <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
-                {totalDonors > 0 ? `${totalDonors}+` : "0"}
+                <AnimatedCounter value={totalDonors} suffix="+" />
               </h3>
               <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold">
                 Active Donors
@@ -208,10 +209,7 @@ export default function Banner() {
                 <BiDollar size={24} />
               </div>
               <h3 className="text-3xl font-black text-gray-900 dark:text-slate-100 break-words">
-                $
-                {totalFunding.toLocaleString(undefined, {
-                  maximumFractionDigits: 0,
-                })}
+                <AnimatedCounter value={totalFunding} prefix="$" />
               </h3>
               <p className="mt-2 text-xs uppercase tracking-[3px] text-gray-500 dark:text-slate-400 font-bold">
                 Total Funding
@@ -228,7 +226,7 @@ export default function Banner() {
                 <FiHeart size={24} />
               </div>
               <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
-                {totalRequests > 0 ? `${totalRequests}+` : "0"}
+                <AnimatedCounter value={totalRequests} suffix="+" />
               </h3>
               <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold">
                 Total Requests

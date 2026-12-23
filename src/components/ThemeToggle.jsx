@@ -1,6 +1,7 @@
 "use client";
 
 import { FiMoon, FiSun } from "react-icons/fi";
+import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
 export default function ThemeToggle({ variant = "navbar", className = "", showLabel = false }) {
@@ -23,6 +24,21 @@ export default function ThemeToggle({ variant = "navbar", className = "", showLa
 
   const selectedStyle = variantClasses[variant] || variantClasses.navbar;
 
+  const renderAnimatedIcon = (size = 18) => (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={isDark ? "sun" : "moon"}
+        initial={{ opacity: 0, rotate: isDark ? -90 : 90, scale: 0.7 }}
+        animate={{ opacity: 1, rotate: 0, scale: 1 }}
+        exit={{ opacity: 0, rotate: isDark ? 90 : -90, scale: 0.7 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="flex items-center justify-center"
+      >
+        {isDark ? <FiSun size={size} /> : <FiMoon size={size} />}
+      </motion.span>
+    </AnimatePresence>
+  );
+
   if (variant === "sidebar" && showLabel) {
     return (
       <button
@@ -32,8 +48,8 @@ export default function ThemeToggle({ variant = "navbar", className = "", showLa
         title={label}
         className={`flex items-center transition-all duration-200 cursor-pointer active:scale-[0.98] ${selectedStyle} ${className}`}
       >
-        <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 text-amber-200">
-          {isDark ? <FiSun size={15} /> : <FiMoon size={15} />}
+        <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 text-amber-200 overflow-hidden">
+          {renderAnimatedIcon(15)}
         </span>
         <span className="text-xs font-medium text-white">
           {isDark ? "Light Mode" : "Dark Mode"}
@@ -43,20 +59,17 @@ export default function ThemeToggle({ variant = "navbar", className = "", showLa
   }
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className={`relative inline-flex items-center justify-center shrink-0 transition-all duration-200 cursor-pointer active:scale-95 ${selectedStyle} ${className}`}
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.92 }}
+      transition={{ duration: 0.15 }}
+      className={`relative inline-flex items-center justify-center shrink-0 transition-colors duration-200 cursor-pointer overflow-hidden ${selectedStyle} ${className}`}
     >
-      <span
-        className={`transition-transform duration-300 flex items-center justify-center ${
-          isDark ? "rotate-0 scale-100" : "-rotate-12 scale-100"
-        }`}
-      >
-        {isDark ? <FiSun size={18} /> : <FiMoon size={18} />}
-      </span>
-    </button>
+      {renderAnimatedIcon(18)}
+    </motion.button>
   );
 }

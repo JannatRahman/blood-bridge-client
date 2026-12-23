@@ -215,7 +215,7 @@ export default function RegistrationForm() {
       <div className="fixed top-4 right-4 z-50">
         <ThemeToggle variant="surface" />
       </div>
-      <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-sm p-8 border-2 border-[#7D0A0A] dark:border-rose-800/80">
+      <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-sm p-8 border-2 border-[#7D0A0A] dark:border-rose-800/80 animate-slide-up">
 
         <div className="text-center mb-8">
           <h1 className="text-3xl font-extrabold text-[#7D0A0A] dark:text-rose-400 tracking-tight mb-2">

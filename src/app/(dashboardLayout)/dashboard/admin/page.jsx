@@ -6,6 +6,7 @@ import { FiHeart, FiUsers } from "react-icons/fi";
 import { BiDollar } from "react-icons/bi";
 import DashboardHeading from "@/components/DashboardHeading";
 import { fetchDonationData } from "@/lib/api/create-request/data";
+import { AnimatedCounter } from "@/components/MotionPrimitives";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:5000';
 
@@ -113,7 +114,7 @@ const AdminDashboard = () => {
               <FiUsers className="text-xl sm:text-2xl" />
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
-              {totalDonors > 0 ? `${totalDonors}+` : "0"}
+              <AnimatedCounter value={totalDonors} suffix="+" />
             </h3>
             <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold group-hover:text-red-500 dark:group-hover:text-rose-400 transition-colors duration-300">
               Active Donors
@@ -131,7 +132,7 @@ const AdminDashboard = () => {
               <BiDollar className="text-xl sm:text-2xl" />
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 break-all sm:break-words">
-              ${totalFunding.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              <AnimatedCounter value={totalFunding} prefix="$" />
             </h3>
             <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors duration-300">
               Total Funding
@@ -149,7 +150,7 @@ const AdminDashboard = () => {
               <FiHeart className="text-xl sm:text-2xl" />
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 truncate">
-              {totalRequests}
+              <AnimatedCounter value={totalRequests} />
             </h3>
             <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] sm:tracking-[3px] text-gray-500 dark:text-slate-400 font-bold group-hover:text-blue-500 dark:group-hover:text-sky-400 transition-colors duration-300">
               Total Requests

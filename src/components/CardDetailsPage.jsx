@@ -10,11 +10,13 @@ import {
 } from "@gravity-ui/icons";
 
 import DonateModal from "./DonateModal";
+import { ScrollReveal } from "./MotionPrimitives";
 
 const CardDetailsPage = ({ donation }) => {
   
   return (
     <div className="max-w-5xl mx-auto">
+      <ScrollReveal>
       <div className="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-3xl shadow-lg overflow-hidden">
 
         {/* Header */}
@@ -121,6 +123,7 @@ const CardDetailsPage = ({ donation }) => {
           </div>
         )}
       </div>
+      </ScrollReveal>
     </div>
   );
 };

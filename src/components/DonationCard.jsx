@@ -18,14 +18,14 @@ export default function DonationCard({ donation }) {
   const currentDonation = donation;
 
   return (
-    <div className="group w-full max-w-sm mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-md dark:shadow-black/40 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+    <div className="group w-full max-w-sm mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-md dark:shadow-black/40 hover:shadow-xl hover:border-rose-200/70 dark:hover:border-rose-800/60 transition-all duration-300 ease-out hover:-translate-y-1.5 overflow-hidden">
 
       {/* Header */}
       <div className="p-5 sm:p-6 bg-gradient-to-br from-rose-50 via-white to-red-50 dark:from-slate-800/90 dark:via-slate-900 dark:to-rose-950/30">
 
         {/* Blood Group */}
         <div className="flex items-center justify-between mb-4">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#7D0A0A] text-white font-bold text-lg sm:text-xl shadow-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#7D0A0A] text-white font-bold text-lg sm:text-xl shadow-sm transition-transform duration-300 group-hover:scale-105">
             <Heart size={18} />
             {currentDonation?.bloodGroup}
           </div>
@@ -82,9 +82,9 @@ export default function DonationCard({ donation }) {
       {/* Footer */}
       <div className="p-4 sm:p-5 border-t border-gray-100 dark:border-slate-800">
         <Link href={`/requests/${currentDonation._id}`}>
-          <button className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 hover:bg-[#7D0A0A] dark:hover:bg-[#7D0A0A] text-[#7D0A0A] dark:text-rose-200 hover:text-white dark:hover:text-white font-bold text-sm transition-all duration-300 cursor-pointer shadow-sm group/btn">
+          <button className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 hover:bg-[#7D0A0A] dark:hover:bg-[#7D0A0A] text-[#7D0A0A] dark:text-rose-200 hover:text-white dark:hover:text-white font-bold text-sm transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-sm group/btn">
             <span>View Details & Donate</span>
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#7D0A0A] text-white group-hover/btn:bg-white group-hover/btn:text-[#7D0A0A] transition-all duration-300">
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#7D0A0A] text-white group-hover/btn:bg-white group-hover/btn:text-[#7D0A0A] group-hover/btn:translate-x-0.5 transition-all duration-300">
               <ArrowRight size={16} />
             </div>
           </button>

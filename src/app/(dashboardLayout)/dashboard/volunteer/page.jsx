@@ -5,6 +5,7 @@ import { FiHeart, FiUsers } from "react-icons/fi";
 import { BiDollar } from "react-icons/bi";
 import { motion } from "framer-motion";
 import DashboardHeading from "@/components/DashboardHeading";
+import { AnimatedCounter } from "@/components/MotionPrimitives";
 
 
 
@@ -111,7 +112,7 @@ const VolunteerDashboard = () => {
                   <FiUsers className="text-xl sm:text-2xl" />
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 truncate tracking-tight">
-                  {fundingData.length > 0 ? `${fundingData.length}+` : "0"}
+                  <AnimatedCounter value={fundingData.length} suffix="+" />
                 </h3>
                 <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] text-slate-400 font-bold">
                   Active Donors
@@ -128,7 +129,7 @@ const VolunteerDashboard = () => {
                   <BiDollar className="text-xl sm:text-2xl" />
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 break-all sm:break-words tracking-tight">
-                  ${totalFunding.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  <AnimatedCounter value={totalFunding} prefix="$" />
                 </h3>
                 <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] text-slate-400 font-bold">
                   Total Funding
@@ -145,7 +146,7 @@ const VolunteerDashboard = () => {
                   <FiHeart className="text-xl sm:text-2xl" />
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 truncate tracking-tight">
-                  19
+                  <AnimatedCounter value={19} />
                 </h3>
                 <p className="mt-2 text-[10px] sm:text-xs uppercase tracking-[2px] text-slate-400 font-bold">
                   Total Requests

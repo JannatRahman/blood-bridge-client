@@ -8,6 +8,7 @@ import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 import { authClient, useSession } from '@/lib/auth-client';
 import { MdDashboard, MdOutlinePublic, MdPublic } from 'react-icons/md';
+import { motion } from 'framer-motion';
 
 import toast from 'react-hot-toast';
 
@@ -110,16 +111,23 @@ const DashboardSidebar = () => {
               key={key}
               href={href}
               onClick={() => setIsOpen(false)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 text-left ${isActive
-                ? "bg-white text-[#7D0A0A] shadow-md"
-                : "text-white hover:text-slate-200 hover:bg-white/5"
+              className={`group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-150 text-left ${isActive
+                ? "text-[#7D0A0A]"
+                : "text-white hover:text-slate-100 hover:bg-white/5"
                 }`}
             >
-              <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${isActive ? "bg-[#7D0A0A]/10 text-[#7D0A0A]" : "bg-white/5"
+              {isActive && (
+                <motion.span
+                  layoutId="sidebar-active-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-xl bg-white shadow-md"
+                />
+              )}
+              <span className={`relative z-10 w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${isActive ? "bg-[#7D0A0A]/10 text-[#7D0A0A]" : "bg-white/5"
                 }`}>
                 <Icon size={20} />
               </span>
-              <span>{label}</span>
+              <span className="relative z-10">{label}</span>
             </Link>
           );
         })}

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaUser, FaSignOutAlt, FaThLarge, FaBars, FaTimes } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Logo from "./Logo";
@@ -36,13 +37,23 @@ export default function Navbar() {
     toast('Logged Out');
   };
 
-  const getLinkClass = (path) => {
-    const base = "text-xs font-medium tracking-wide transition-all duration-200 px-5 py-2.5 rounded-full text-center";
-    if (pathname === path) {
-      return `${base} text-white bg-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] border border-white/10`;
+  const getLinkClass = (path, exact = true) => {
+    const isActive = exact ? pathname === path : pathname.startsWith(path);
+    const base = "relative z-10 text-xs font-medium tracking-wide transition-colors duration-200 px-5 py-2.5 rounded-full text-center";
+    if (isActive) {
+      return `${base} text-white`;
     }
-    return `${base} text-rose-200/70 hover:text-white`;
+    return `${base} text-rose-200/75 hover:text-white`;
   };
+
+  const renderNavPill = (isActive) =>
+    isActive ? (
+      <motion.span
+        layoutId="navbar-active-pill"
+        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+        className="absolute inset-0 -z-10 rounded-full bg-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] border border-white/10"
+      />
+    ) : null;
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-white/10 backdrop-blur-md px-6 py-4 bg-[#7D0A0A]/92 dark:bg-[#2a0608]/95 dark:border-rose-900/30">
@@ -68,17 +79,20 @@ export default function Navbar() {
         {/* CENTER NAVIGATION LINKS (DESKTOP) */}
         <div className="hidden md:flex items-center bg-black/30 border border-white/10 p-1 rounded-full shadow-inner">
           <Link href="/" className={getLinkClass("/")}>
+            {renderNavPill(pathname === "/")}
             Home
           </Link>
           <Link href="/requests" className={getLinkClass("/requests")}>
+            {renderNavPill(pathname === "/requests")}
             Donation Requests
           </Link>
 
           {session && session?.user && (
             <Link
               href={`/funding`}
-              className={`text-xs font-medium tracking-wide transition-all duration-200 px-5 py-2.5 rounded-full text-center ${pathname.startsWith("/funding") ? "text-white bg-white/15" : "text-rose-200/70 hover:text-white"}`}
+              className={getLinkClass("/funding", false)}
             >
+              {renderNavPill(pathname.startsWith("/funding"))}
               Funding
             </Link>
           )}
@@ -121,36 +135,44 @@ export default function Navbar() {
                     />
                   </button>
 
-                  {dropdownOpen && (
-                    <div className="absolute right-0 mt-3 w-56 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl py-2 z-50 bg-[#610808] dark:bg-slate-900 dark:border-slate-700">
-                      <div className="px-4 py-2.5 border-b border-white/10 mb-1.5 cursor-default">
-                        <p className="text-[10px] text-rose-300 font-bold uppercase tracking-wider">
-                          {userRole} Account
-                        </p>
-                        <p className="font-bold text-white text-sm mt-0.5">{session.user.name}</p>
-                        <p className="text-[11px] text-rose-200/70 truncate mt-0.5">{session.user.email}</p>
-                      </div>
-
-                      <Link
-                        href={`/dashboard/${userRole.toLowerCase()}`}
-                        onClick={() => setDropdownOpen(false)}
-                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-rose-100 hover:text-white hover:bg-white/10 transition"
+                  <AnimatePresence>
+                    {dropdownOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute right-0 mt-3 w-56 origin-top-right border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl py-2 z-50 bg-[#610808] dark:bg-slate-900 dark:border-slate-700"
                       >
-                        <FaThLarge className="text-rose-300 text-sm shrink-0" />
-                        <span>My Dashboard</span>
-                      </Link>
+                        <div className="px-4 py-2.5 border-b border-white/10 mb-1.5 cursor-default">
+                          <p className="text-[10px] text-rose-300 font-bold uppercase tracking-wider">
+                            {userRole} Account
+                          </p>
+                          <p className="font-bold text-white text-sm mt-0.5">{session.user.name}</p>
+                          <p className="text-[11px] text-rose-200/70 truncate mt-0.5">{session.user.email}</p>
+                        </div>
 
-                      <div className="border-t border-white/10 my-1.5" />
+                        <Link
+                          href={`/dashboard/${userRole.toLowerCase()}`}
+                          onClick={() => setDropdownOpen(false)}
+                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-rose-100 hover:text-white hover:bg-white/10 transition-colors"
+                        >
+                          <FaThLarge className="text-rose-300 text-sm shrink-0" />
+                          <span>My Dashboard</span>
+                        </Link>
 
-                      <button
-                        onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-rose-200 hover:text-white hover:bg-red-500/20 transition cursor-pointer"
-                      >
-                        <FaSignOutAlt className="text-sm shrink-0" />
-                        <span>Log Out</span>
-                      </button>
-                    </div>
-                  )}
+                        <div className="border-t border-white/10 my-1.5" />
+
+                        <button
+                          onClick={handleLogout}
+                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-rose-200 hover:text-white hover:bg-red-500/20 transition-colors cursor-pointer"
+                        >
+                          <FaSignOutAlt className="text-sm shrink-0" />
+                          <span>Log Out</span>
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })()
@@ -172,64 +194,72 @@ export default function Navbar() {
       </div>
 
       {/* MOBILE DRAWER */}
-      {mobileMenuOpen && (
-        <div className="md:hidden mt-4 border border-white/10 rounded-2xl p-4 flex flex-col gap-3 shadow-xl bg-[#610808] dark:bg-slate-900 dark:border-slate-700">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`px-4 py-2 rounded-xl text-sm ${pathname === "/" ? "bg-white/15 text-white" : "text-rose-200/80"}`}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden mt-4 border border-white/10 rounded-2xl p-4 flex flex-col gap-3 shadow-xl bg-[#610808] dark:bg-slate-900 dark:border-slate-700 origin-top"
           >
-            Home
-          </Link>
-          <Link
-            href="/requests"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`px-4 py-2 rounded-xl text-sm ${pathname === "/requests" ? "bg-white/15 text-white" : "text-rose-200/80"}`}
-          >
-            Donation Requests
-          </Link>
-
-
-          {session && session?.user && (
             <Link
-              href={`/dashboard/${(session.user.role || 'Donor').toLowerCase()}`}
+              href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className={`px-4 py-2 rounded-xl text-sm ${pathname.startsWith("/dashboard") ? "bg-white/15 text-white" : "text-rose-200/80"}`}
+              className={`px-4 py-2 rounded-xl text-sm transition-colors ${pathname === "/" ? "bg-white/15 text-white" : "text-rose-200/80 hover:bg-white/10 hover:text-white"}`}
             >
-              Dashboard
+              Home
             </Link>
-          )}
-
-          <div className="border-t border-white/10 my-1"></div>
-
-          {/* Authentication states for mobile drawer */}
-          {!session ? (
-            <div className="flex flex-col gap-2">
-              <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="w-full">
-                <button className="w-full text-center text-xs font-medium text-white bg-white/10 py-3 rounded-xl border border-white/10 cursor-pointer">
-                  Login
-                </button>
-              </Link>
-              <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="w-full">
-                <button className="w-full text-center text-xs font-medium text-white bg-[#BF3131] py-3 rounded-xl border border-white/10 cursor-pointer">
-                  Sign Up
-                </button>
-              </Link>
-            </div>
-          ) : (
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleLogout();
-              }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold text-rose-200 bg-red-500/10 hover:bg-red-500/20 transition cursor-pointer"
+            <Link
+              href="/requests"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`px-4 py-2 rounded-xl text-sm transition-colors ${pathname === "/requests" ? "bg-white/15 text-white" : "text-rose-200/80 hover:bg-white/10 hover:text-white"}`}
             >
-              <FaSignOutAlt className="text-sm" />
-              <span>Log Out</span>
-            </button>
-          )}
-        </div>
-      )}
+              Donation Requests
+            </Link>
+
+
+            {session && session?.user && (
+              <Link
+                href={`/dashboard/${(session.user.role || 'Donor').toLowerCase()}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-4 py-2 rounded-xl text-sm transition-colors ${pathname.startsWith("/dashboard") ? "bg-white/15 text-white" : "text-rose-200/80 hover:bg-white/10 hover:text-white"}`}
+              >
+                Dashboard
+              </Link>
+            )}
+
+            <div className="border-t border-white/10 my-1"></div>
+
+            {/* Authentication states for mobile drawer */}
+            {!session ? (
+              <div className="flex flex-col gap-2">
+                <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="w-full">
+                  <button className="w-full text-center text-xs font-medium text-white bg-white/10 hover:bg-white/20 py-3 rounded-xl border border-white/10 cursor-pointer active:scale-[0.98] transition-all">
+                    Login
+                  </button>
+                </Link>
+                <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="w-full">
+                  <button className="w-full text-center text-xs font-medium text-white bg-[#BF3131] hover:bg-[#9c2525] py-3 rounded-xl border border-white/10 cursor-pointer active:scale-[0.98] transition-all">
+                    Sign Up
+                  </button>
+                </Link>
+              </div>
+            ) : (
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleLogout();
+                }}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold text-rose-200 bg-red-500/10 hover:bg-red-500/20 active:scale-[0.98] transition-all cursor-pointer"
+              >
+                <FaSignOutAlt className="text-sm" />
+                <span>Log Out</span>
+              </button>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

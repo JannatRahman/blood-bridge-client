@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaArrowUp, FaGithub, FaLinkedin, FaYoutube, FaFacebookF, FaPhoneAlt, FaEnvelope, FaHeart } from "react-icons/fa";
 import Lottie from "lottie-react";
 import animationData from "../../public/logo.json";
+import { ScrollReveal } from "./MotionPrimitives";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -20,7 +21,7 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto px-6 pt-16 pb-8 relative z-10">
         {/* UPPER BANNER / CTA CARD */}
-        <div className="mb-12 bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+        <ScrollReveal className="mb-12 bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-300 shrink-0">
               <FaHeart className="w-6 h-6 animate-pulse" />
@@ -39,12 +40,12 @@ export default function Footer() {
             </Link>
             <Link
               href="/requests"
-              className="w-full md:w-auto px-6 py-3 bg-red-700/80 hover:bg-red-700 text-white font-bold text-xs rounded-xl border border-white/20 shadow-lg transition-all text-center"
+              className="w-full md:w-auto px-6 py-3 bg-red-700/80 hover:bg-red-700 text-white font-bold text-xs rounded-xl border border-white/20 shadow-lg transition-all hover:-translate-y-0.5 active:scale-[0.98] text-center"
             >
               View Requests
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* MAIN GRID SECTION */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
@@ -154,7 +155,7 @@ export default function Footer() {
                   href="https://github.com/JannatRahman"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
+                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] hover:-translate-y-0.5 active:scale-95 border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
                   aria-label="GitHub"
                 >
                   <FaGithub size={16} />
@@ -163,7 +164,7 @@ export default function Footer() {
                   href="https://www.linkedin.com/in/jannat-amila-rahman/"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
+                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] hover:-translate-y-0.5 active:scale-95 border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
                   aria-label="LinkedIn"
                 >
                   <FaLinkedin size={16} />
@@ -172,7 +173,7 @@ export default function Footer() {
                   href="https://youtube.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
+                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] hover:-translate-y-0.5 active:scale-95 border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
                   aria-label="YouTube"
                 >
                   <FaYoutube size={16} />
@@ -181,7 +182,7 @@ export default function Footer() {
                   href="https://facebook.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
+                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white hover:text-[#610808] hover:-translate-y-0.5 active:scale-95 border border-white/10 flex items-center justify-center transition-all duration-200 shadow-sm"
                   aria-label="Facebook"
                 >
                   <FaFacebookF size={14} />
